@@ -21,26 +21,33 @@
 <script src="palettes.js"></script>
 <script src="mascots.js"></script>
 <script src="layouts.js"></script>
+<script src="screens.js"></script>
 <script>
 (() => {
   'use strict';
-  const { MOODS, LIST: MAS, svg } = PixieMascots, { P: PAL, vars } = PixiePalettes, { LIST: LAY, render, line, day, clock } = PixieLayouts;
-  const TABS = { preview: 'Preview', mascots: 'Mascots', palettes: 'Palettes', wall: 'Wall' }, SPICE = ['Gentle', 'Sarcastic', 'Savage'];
-  const allowed = { tab: Object.keys(TABS), mascot: Object.keys(MAS), palette: Object.keys(PAL), layout: Object.keys(LAY), mood: MOODS, spice: ['0', '1', '2'] };
-  const st = { tab: 'preview', mascot: 'pixie', palette: 'water', layout: 'mascot', mood: 'supervising', spice: '1' };
+  const { MOODS, LIST: MAS, svg } = PixieMascots, { P: PAL, vars } = PixiePalettes, { LIST: LAY, render, line, day, clock } = PixieLayouts, { SCENES, mount } = PixieScreens;
+  const TABS = { pilot: 'Pilot', preview: 'Preview', mascots: 'Mascots', palettes: 'Palettes', wall: 'Wall' }, SPICE = ['Gentle', 'Sarcastic', 'Savage'];
+  const allowed = { tab: Object.keys(TABS), mascot: Object.keys(MAS), palette: Object.keys(PAL), layout: Object.keys(LAY), mood: MOODS, spice: ['0', '1', '2'], scene: Object.keys(SCENES), big: ['0', '1'] };
+  const st = { tab: 'pilot', scene: 'one', big: '0', mascot: 'pixie', palette: 'water', layout: 'mascot', mood: 'supervising', spice: '1' };
   const $ = q => document.querySelector(q);
   const read = () => new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (allowed[k]?.includes(v)) st[k] = v; });
   const opt = (k, v, inner, cls = 'opt') => `<button class="${cls}" data-k="${k}" data-v="${v}" aria-pressed="${st[k] === v}">${inner}</button>`;
   const swatch = id => `<span class="sw" aria-hidden="true"><i style="background:${PAL[id].bg}"></i><i style="background:${PAL[id].s2}"></i><i style="background:${PAL[id].accent}"></i>${PAL[id].ramp.slice(0, 4).map(c => `<i style="background:${c}"></i>`).join('')}</span>`;
   const o = x => Object.assign({}, st, { spice: +st.spice }, x);
 
-  const system = () => { const n = MAS[st.mascot].name, t = line(o()), now = day(st.mood).now, slot = `${clock(now - 60)}–${clock(now)}`; return `<div class="sys">
+  const system = () => { const t = line(o()), now = day(st.mood).now, slot = `${clock(now - 60)}–${clock(now)}`; return `<div class="sys">
       <p>Dynamic Island, compact</p><div class="di">${svg(st.mascot, st.mood, { mini: true })}<span>${clock(now)}</span></div>
       <p>Minimal, when another app is also live</p><div class="di min"><i></i><i>${svg(st.mascot, st.mood, { mini: true, label: false })}</i></div>
       <p>Expanded, on long press</p><div class="di exp">${svg(st.mascot, st.mood, { still: true, label: false })}<div><b>${t}</b><small>${slot} is waiting</small></div><div class="acts"><span>Log</span><span>Still on it</span></div></div>
-      <p>Hourly notification</p><div class="note"><span class="ap">${svg(st.mascot, st.mood, { mini: true, label: false })}</span><div><b>${n}</b>${t} What did you do, ${slot}?</div></div></div>`; };
+      <p>Hourly notification</p><div class="note"><span class="ap">${svg(st.mascot, st.mood, { mini: true, label: false })}</span><div><b>What did you do, ${slot}?</b>${MAS[st.mascot].lines.supervising[+st.spice]}</div></div></div>`; };
 
+  const groups = () => Object.entries(Object.groupBy(Object.keys(SCENES), k => SCENES[k][0]));
   const views = {
+    pilot: () => `<div class="lab ${st.big === '1' ? 'larger' : ''}"><div class="stage"><div class="fit" id="phone"></div></div><div class="ctl">
+      <p class="hint">Use the phone like the real app. In a text field, type, or tap the drawn keyboard for a sample answer.</p>
+      ${groups().map(([g, ks]) => `<section><h2>${g}</h2><div class="pills">${ks.map(k => opt('scene', k, SCENES[k][1], '')).join('')}</div></section>`).join('')}
+      <section><h2>Text size</h2><div class="pills">${opt('big', '0', 'Normal', '')}${opt('big', '1', 'Larger', '')}</div></section></div></div>`,
+
     preview: () => `<div class="lab"><div class="stage"><div class="fit">${render(o())}</div></div><div class="ctl">
       <section><h2>Mascot</h2><div class="opts">${Object.keys(MAS).map(k => opt('mascot', k, `<span class="pic">${svg(k, st.mood, { still: true, label: false })}</span><b>${MAS[k].name}</b><small>${MAS[k].kind}</small>`)).join('')}</div></section>
       <section><h2>Color palette</h2><div class="opts">${Object.keys(PAL).map(k => opt('palette', k, swatch(k) + `<b>${PAL[k].name}</b>`)).join('')}</div></section>
@@ -66,14 +73,20 @@
   };
 
   function fit() {
-    const w = document.documentElement.clientWidth, z = w <= 980 ? Math.min(1, (w - 32) / 426) : Math.max(.6, Math.min(1, (innerHeight - 116) / 898));
+    const w = document.documentElement.clientWidth, z = st.tab === 'pilot' && w <= 560 ? w / 402 : w <= 980 ? Math.min(1, (w - 32) / 426) : Math.max(.6, Math.min(1, (innerHeight - 116) / 898));
     document.documentElement.style.setProperty('--z', z.toFixed(3));
   }
+  let unmount;
   function draw(focus) {
-    document.body.style.cssText = vars(st.palette);
+    const pilot = st.tab === 'pilot';
+    unmount?.(); unmount = null;
+    document.body.style.cssText = vars(pilot ? 'water' : st.palette);
+    $('#color').hidden = pilot;      // the pilot has one look (ADR 0017)
     $('.tabs').innerHTML = Object.entries(TABS).map(([k, l]) => `<button role="tab" data-k="tab" data-v="${k}" aria-selected="${st.tab === k}">${l}</button>`).join('');
     $('#color').innerHTML = `<span class="dots" aria-hidden="true">${[PAL[st.palette].accent, ...PAL[st.palette].ramp.slice(1, 3)].map(c => `<i style="background:${c}"></i>`).join('')}</span>${PAL[st.palette].name}`;
+    fit();
     $('#main').innerHTML = views[st.tab]();
+    if (pilot) unmount = mount($('#phone'), st.scene, { spice: +st.spice, toast });
     history.replaceState(null, '', '#' + new URLSearchParams(st));
     if (focus) document.querySelector(`[data-k="${focus.k}"][data-v="${focus.v}"]`)?.focus({ preventScroll: true });
   }

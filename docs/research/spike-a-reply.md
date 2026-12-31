@@ -1,6 +1,6 @@
 # Spike S-A · Can the whole reply happen inside the notification?
 
-- **Result:** ✅ Yes, with two limits: no Time Sensitive, and a locked phone asks for the passcode first (one setting left to try)
+- **Result:** ✅ Yes, with two limits: no Time Sensitive, and a locked phone asks for the passcode first (which the user wants, ADR 0020)
 - **Device:** iPhone 16 Pro, iOS 26.2.1, free Personal Team · iPhone 16 Pro, 17 Pro and 17 simulators, iOS 26.5
 - **Date:** 2026-12-31
 
@@ -31,7 +31,8 @@ Entitlements: a shared Keychain group, plus Time Sensitive if the free account a
 - **No Time Sensitive on the free account:** "Personal development teams … do not support the Time Sensitive Notifications capability."
   Reminders are normal notifications, so a Focus silences them unless Pixie is on that Focus's allowed apps.
 - **A locked phone hides the question and asks for the passcode before a reply.** Looking at the phone normally unlocks it with Face ID, so this
-  matters only when it can't see you. Untested: whether **Show Previews → Always** for the app removes both.
+  matters only when it can't see you. With **Show Previews → Always** the question
+  is readable while locked. Whether a reply would then go through was not checked: ADR 0020 requires unlocking anyway.
 - The extension crashes at launch unless `UserNotificationsUI` is linked explicitly. `import` alone is not enough.
 
 ## Decision impact
@@ -42,4 +43,5 @@ Entitlements: a shared Keychain group, plus Time Sensitive if the free account a
   - give Pixie and its notification extension a shared Keychain group for the chosen time;
   - offer one reply action only, because that is what opens the keyboard at once;
   - link `UserNotificationsUI` explicitly;
-  - on first run, show how to allow Pixie in each Focus (and Show Previews, if the retest says it helps).
+  - mark the reply action `.authenticationRequired`, so a locked phone can't answer (ADR 0020);
+  - on first run, show how to allow Pixie in each Focus, and suggest Show Previews → Always.

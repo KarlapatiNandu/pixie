@@ -21,10 +21,15 @@ Think "coach who's seen your browser history", not "cheerleader".
 
 Savage still follows principle 3. Nothing about the body, identity, mental health or anyone else.
 
+## Lines on the Lock Screen
+A reminder can be read by anyone who picks up the phone (ADR 0020). It may only use lines that say nothing about the day: no activities, no
+hours worked or wasted, no verdict. "Hour's up. Spill it." is fine; "Two hours of 'quick break'" stays in the app.
+
 ## UI copy (non-mascot)
 - Plain, calm, sentence case. Buttons are verbs: "Log", "Fix", "Pause reminders".
 - Errors say what happened and what to do: "Couldn't reach Gemini. Your log is saved; tap Retry, or Pixie sorts it when you're back online."
 - Times: "1h 20m", "14:00–15:00", 24-hour unless the system uses 12-hour.
 
 ## Glossary in copy
-Say "log", not "journal" or "entry". Say "break", not "leisure". Say "unaccounted", not "missing".
+Say "log", not "journal" or "entry". Say "break", not "leisure". An hour nobody has answered is "open"
+until the day ends, then "unaccounted". Never "missing".

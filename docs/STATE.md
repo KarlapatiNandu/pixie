@@ -3,14 +3,22 @@
 > Read this first. Update it last. Keep it short: it's a handover note, not a diary.
 > New chat? Type `/next`. Ending a session? Type `/wrap`.
 
-**Updated:** 2026-12-31
+**Updated:** 2027-01-01
 **Goal:** a working pilot for the user's own day, slices 01–07 in one look (ADR 0017). Extras come after
-**Phase:** 1 · Design lab part 1 done. Next: pilot screens and Phase 2 phone spikes, **alternating**
-**Slice:** none yet · **Spec:** `docs/specs/phase-1-design-lab.md`; pilot screens round 1 needs its own
-**Branch:** `phase-1/design-lab`, part 1 committed and pushed as `106bf09`
+**Phase:** 1 · Pilot screens round 1 built, waiting for the user's check. Then Phase 2 phone spikes and more screens, **alternating**
+**Slice:** none yet · **Spec:** `docs/specs/pilot-screens-1.md`
+**Branch:** `phase-1/design-lab`, pushed up to `35e0170`; round 1 is staged
 **Repo:** github.com/KarlapatiNandu/pixie (public) · gh must be on the **KarlapatiNandu** account
 
 ## Last done
+- **Pilot screens, round 1:** new **Pilot** tab in `design-lab/`, clickable. Today went from about 14 things to 7; the dial shows an icon per logged block and a dashed "?" for open hours (user's idea, after Simple Time Tracker);
+  tapping a block highlights it in the Day log, tapping an icon there names it, and Pixie writes on its clipboard after each log; the log field asks
+  about the oldest one; answering moves straight to the next. Log sheet, Day log and notification reply share the same order: chips, text, keyboard.
+  The user chose a bottom **tab bar**, and a harmless Pixie line in the reminder. References: ten top apps in `docs/research/design-references.md`.
+  Checked with `node design-lab/check.mjs` and in headless Chrome (flow, target sizes, larger text, phone width, Reduce Motion), and the flow in the simulator's iPhone Safari. All pass.
+  The user tried it on the Mac. Their iPhone couldn't open the page over Wi-Fi, so use the simulator for design lab checks.
+- **Unlock before acting (ADR 0020):** Show Previews → Always makes the question readable on a locked phone, but nothing may be answered until
+  it's unlocked. Pixie enforces this itself. The locked-phone retest is closed.
 - **Class hours decided (ADR 0019):** a switch in Settings, off by default (the user is on holiday now), needed in the pilot. On: Mon–Fri
   9:00–16:00 keeps its reminders but only has catch-up alarms at 12:10 and 15:10, if an hour in the last three is still open. 9:00 is only
   the start of class; the day still starts at 06:00.
@@ -32,18 +40,18 @@
 - References sorted per app in `docs/design/references/` (git-ignored); findings in `docs/research/design-references.md`.
 
 ## Next up
-1. **User, 1 minute:** the locked-phone retest with Show Previews → Always (Open questions). Then **pilot screens, round 1** (item 3) is the next step.
-2. **User, whenever:** look at `design-lab/index.html` on the Mac and in iPhone Safari.
-3. **Pilot screens, round 1** (spec, then design lab): Today with open hours, Log sheet, notification reply with chips.
-4. Keep alternating: S-B alarm, S-E analyzer accuracy, S-C / S-D Live Activity and App Groups, with the EOD report, Projects, Calendar, Stats, Settings and Dynamic Island screens.
-5. `DESIGN_SYSTEM.md`, `tokens.json` → `Tokens.swift` generator (keep the existing names stable), then slice 01.
-6. **User, whenever:** `coderabbit auth login`; install the Swift (swiftlang) extension; approve XcodeBuildMCP.
+1. **User:** look at the highlight, icon popup and Pixie writing (Pilot tab, on the Mac); say what to change, or that round 1 is done.
+2. **Spike S-B (alarm) on the iPhone**, in a new chat. Needs the cable.
+3. Keep alternating: S-E analyzer accuracy, S-C / S-D Live Activity and App Groups, with the EOD report, Projects, Calendar, Stats, Settings and Dynamic Island screens.
+4. `DESIGN_SYSTEM.md`, `tokens.json` → `Tokens.swift` generator (keep the existing names stable), then slice 01.
+5. **User, whenever:** `coderabbit auth login`; install the Swift (swiftlang) extension; approve XcodeBuildMCP.
 
 ## Blockers
 - None.
 
 ## Open questions
-- Can a truly locked phone take a reply if Spike S-A is set to Show Previews → Always? Decides what Pixie's first-run setup asks for.
+- Can Pixie stop the alarm's own Stop button from working on a locked phone (ADR 0020)? Check in S-B.
+- If I log at 12:20 through "Now", is 12:00–13:00 still asked about at 13:00? Decide before slice 02.
 - Day-score thresholds for the calendar (slice 6, own ADR).
 
 ## Parked (out of current scope)

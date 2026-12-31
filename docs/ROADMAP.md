@@ -18,9 +18,10 @@
 ## Phase 1 · Design lab (`design-lab/`)
 - [x] Candidates built: 6 palettes, 4 mascots × 6 moods, 3 Today layouts, mix-and-match preview
 - [x] Pilot look picked: Pixie, Deep Water, Mascot first → ADRs 0014–0016
-- [ ] Pilot screens, in that look only: Today, Log sheet, notification reply with time chips, Dynamic Island, EOD report, Calendar, Stats, Projects, Settings
+- [ ] Pilot screens, round 1: Today with open hours, Log sheet, Day log, notification reply ([spec](specs/pilot-screens-1.md); built, waiting for the user's check)
+- [ ] Pilot screens, later rounds: Dynamic Island, EOD report, Calendar, Stats, Projects, Settings
 - [ ] `docs/design/DESIGN_SYSTEM.md` + `tokens.json` → `Tokens.swift` generator
-- [ ] Sign-off on Mac + iPhone Safari
+- [ ] Sign-off on the Mac
 
 ## Phase 2 · Device spikes (`docs/research/`), alternating with the pilot screens
 - [x] S-A Inline reply + 2-min re-sends + time chips beside the reply keyboard: works. Time Sensitive isn't available on a free account ([findings](research/spike-a-reply.md))

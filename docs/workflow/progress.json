@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31",
-  "note": "Building the pilot first: slices 01–07 with Pixie, Deep Water and Mascot first. S-A passed: replying inside the notification works on the iPhone. Next: the first pilot screens.",
+  "updated": "2027-01-01",
+  "note": "Building the pilot first: slices 01–07 with Pixie, Deep Water and Mascot first. Pilot screens round 1 (Today, Log sheet, Day log, notification reply) can be clicked through, with an icon dial and Pixie writing down each log. Next: your sign-off, then the alarm spike S-B.",
   "active": [
     "p1",
     "p2"

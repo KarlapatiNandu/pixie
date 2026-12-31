@@ -30,6 +30,7 @@ supersede it with a new ADR and update both statuses.
 | [0016](0016-mascot-first-today.md) | Today uses the Mascot first layout | Accepted |
 | [0018](0018-replies-and-missed-hours.md) | Time chips in the reply; missed hours one by one; no skipping | Accepted (confirmed by S-A) |
 | [0019](0019-class-hours-switch.md) | Class hours switch: one alarm every 3 hours instead of hourly | Accepted (pending S-B) |
+| [0020](0020-unlock-before-acting.md) | Locked phone: the question may show, but nothing can be answered until it's unlocked | Accepted |
 
 ## 🟢 Minor
 | # | Decision | Status |

@@ -32,6 +32,10 @@ the pilot needs it. If it's unclear whether something is pilot work, ask.
 ## Never offer a skip (ADR 0018)
 Pixie exists so that hours don't go unanswered. No screen or notification offers Skip, "Later" or anything that works like one.
 
+## Unlock before acting (ADR 0020)
+A locked phone may show the question, but no notification action, Live Activity button or widget may log or change anything until the
+phone is unlocked. Mark every such action as requiring authentication.
+
 ## Layout
 | Path | What |
 |---|---|

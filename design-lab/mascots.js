@@ -5,7 +5,8 @@
  *   Audit   British Shorthair  copper eyes under heavy lids, acts with whole-body poses
  *   Barb    potted cactus      tiny bead eyes and one unibrow, acts with arms, spines and flower
  * draw(mood, {mini}) returns SVG markup in a 200 x 200 box. mini is the Dynamic Island cut:
- * head crop, no props or fine detail. Accent-colored parts follow the active palette.
+ * head crop, no props or fine detail. Pixie also has a seventh pose, 'writing', for the moment after a log is sent.
+ * Accent-colored parts follow the active palette.
  */
 (function (root) {
   'use strict';
@@ -132,16 +133,16 @@
   /* ───────────────────────── 2. Pixie, the gremlin ───────────────────────── */
   function pixie(m, mini) {
     const skin = '#D94F8C', dark = '#A32F6B', deep = '#5E1740', light = '#F58DB4', belly = '#F9B4CB', amber = '#FFE27A', night = '#2B0F24';
-    const earL = { supervising: 0, pleased: 20, suspicious: 26, disappointed: -38, roasting: 8, sleepy: -46 }[m];
-    const earR = { supervising: 0, pleased: 20, suspicious: -22, disappointed: -38, roasting: 8, sleepy: -46 }[m];
+    const earL = { supervising: 0, pleased: 20, suspicious: 26, disappointed: -38, roasting: 8, sleepy: -46, writing: -8 }[m];
+    const earR = { supervising: 0, pleased: 20, suspicious: -22, disappointed: -38, roasting: 8, sleepy: -46, writing: -8 }[m];
     const ear = (r, cls) => g(f('M72 70 C50 50 26 44 4 48 C10 58 13 62 21 67 C20 72 24 77 32 80 C34 88 48 100 70 102 Z', skin) +
       f('M66 78 C50 62 34 56 18 54 C26 66 44 88 66 94 Z', dark), `rotate(${r} 68 86)`, cls, '68px 86px');
     const ears = ear(earL, 'm-ear') + mirror(ear(earR, 'm-ear'), 100);
 
     const wingShape = f('M0 0 C-6 -26 -40 -52 -62 -42 C-80 -32 -58 -2 0 0Z', 'rgba(178,244,232,.8)') + s('M-6 -5 C-24 -18 -40 -28 -56 -32 M-20 -14 C-34 -14 -44 -18 -58 -22', 'rgba(255,255,255,.75)', 1.8) +
       f('M0 2 C-26 -2 -58 10 -54 26 C-48 42 -14 26 0 2Z', 'rgba(140,222,214,.72)') + s('M-6 6 C-22 10 -36 16 -46 24', 'rgba(255,255,255,.65)', 1.8);
-    const wr = { supervising: 0, pleased: 14, suspicious: -6, disappointed: -16, roasting: 20, sleepy: -20 }[m];
-    const speed = { supervising: 'm-flap', pleased: 'm-flap', suspicious: 'm-flap', disappointed: 'm-flap slow', roasting: 'm-flap fast', sleepy: '' }[m];
+    const wr = { supervising: 0, pleased: 14, suspicious: -6, disappointed: -16, roasting: 20, sleepy: -20, writing: -4 }[m];
+    const speed = { supervising: 'm-flap', pleased: 'm-flap', suspicious: 'm-flap', disappointed: 'm-flap slow', roasting: 'm-flap fast', sleepy: '', writing: 'm-flap' }[m];
     const wing = g(wingShape, `translate(92 136) rotate(${wr})`, speed, '0px 0px');
 
     const E = o => eye(Object.assign({ cy: 88, rx: 17, ry: 18, ball: amber, pupil: night, prx: 8.5, pry: 11, shine: 3.4, lid: skin, rim: dark }, o));
@@ -151,7 +152,8 @@
       suspicious: E({ cx: 80, top: .5, px: 6, py: 4, prx: 6.5, pry: 8, bottom: .12, shine: 2.4 }) + E({ cx: 120, top: .2, px: 6, py: 2, prx: 6.5, pry: 8, shine: 2.4 }),
       disappointed: E({ cx: 80, top: .42, tilt: -16, py: 7, px: -2, prx: 8, pry: 9, shine: 2.6 }) + E({ cx: 120, top: .42, tilt: 16, py: 7, px: -2, prx: 8, pry: 9, shine: 2.6 }),
       roasting: E({ cx: 80, top: .3, tilt: 17, prx: 4.5, pry: 6.5, shine: 1.8 }) + E({ cx: 120, top: .3, tilt: -17, prx: 4.5, pry: 6.5, shine: 1.8 }),
-      sleepy: el(80, 88, 17, 18, '#C9447F') + el(120, 88, 17, 18, '#C9447F') + s('M64 92 Q80 104 96 92', deep, 4) + s('M104 92 Q120 104 136 92', deep, 4)
+      sleepy: el(80, 88, 17, 18, '#C9447F') + el(120, 88, 17, 18, '#C9447F') + s('M64 92 Q80 104 96 92', deep, 4) + s('M104 92 Q120 104 136 92', deep, 4),
+      writing: E({ cx: 80, top: .36, px: -1, py: 8, prx: 8.5, pry: 9.5, shine: 3 }) + E({ cx: 120, top: .36, px: -5, py: 8, prx: 8.5, pry: 9.5, shine: 3 })
     }[m];
     const fang = (x, y) => f(`M${x - 3.6} ${y} h7.2 l-3.6 8.5 Z`, '#FFF8EE');
     const mouth = {
@@ -160,7 +162,8 @@
       suspicious: s('M90 116 Q101 110 112 115', deep, 4) + fang(107, 113),
       disappointed: s('M89 119 Q100 110 111 119', deep, 4),
       roasting: f('M74 106 Q100 114 126 104 Q126 131 101 131 Q78 131 74 106Z', deep) + f('M88 124 Q101 116 114 123 Q110 131 101 131 Q93 131 88 124Z', '#FF7E96') + fang(83, 109) + fang(94, 110.5) + fang(107, 110) + fang(118, 107.5),
-      sleepy: el(100, 115, 4.5, 4, deep)
+      sleepy: el(100, 115, 4.5, 4, deep),
+      writing: f('M103 113 Q104 123 109.5 122 Q114 120 111.5 111Z', '#FF9DB0') + s('M89 113 Q101 118 113 110', deep, 4) + fang(94, 114)
     }[m];
     const head =
       f('M58 86 C56 58 76 46 100 46 C124 46 144 58 142 86 C141 112 122 128 100 128 C78 128 59 112 58 86Z', skin) +
@@ -178,13 +181,20 @@
     const clip = (x, y, r, sheet) => g(`<rect x="-14" y="-18" width="28" height="36" rx="4" style="fill:#7A4B2E"/><rect x="-10.5" y="-12" width="21" height="27" rx="2" style="fill:#FFF8EE"/><rect x="-6" y="-21" width="12" height="7" rx="2.5" style="fill:${ACC}"/>` + sheet, `translate(${x} ${y}) rotate(${r})`);
     const lines = s('M-6 -5 H6 M-6 1 H4 M-6 7 H6', '#C9A8B8', 2.2);
     const hand = (x, y) => el(x, y, 6, 5.6, skin);
+    /* Writing: the pad is held up, the body stays still, only the hand works. The pencil tip and the three lines share one 2.4 s loop
+     * (lab.css, m-write). Timing after Google's animated writing hand emoji: short quick strokes, a lift back to the left, a pause. */
+    const writing = () => g(`<rect x="-15" y="-18" width="30" height="37" rx="4" style="fill:#7A4B2E"/><rect x="-11.5" y="-12.5" width="23" height="28.5" rx="2" style="fill:#FFF8EE"/><rect x="-6" y="-21" width="12" height="7" rx="2.5" style="fill:${ACC}"/>` +
+      ['M-8 -5 q2 -3 4 0 t4 0 t4 0 t4 0', 'M-8 2 q2 -3 4 0 t4 0 t4 0', 'M-8 9 q2 -3 4 0 t4 0 t4 0 t4 0'].map((d, k) => s(d, dark, 1.9, `pathLength="1" class="m-ink ink${k + 1}"`)).join('') +
+      el(-15, 3, 5.2, 4.8, skin) + `<g class="m-arm">${s('M5 -5 Q19 3 19 -13', skin, 5.8)}</g>` +
+      `<g class="m-write">${g(f('M0 0 L-2.4 -5 L2.4 -5Z', night) + `<rect x="-2.4" y="-21" width="4.8" height="16" style="fill:#FFC53D"/><rect x="-2.4" y="-24.5" width="4.8" height="4.5" rx="1.6" style="fill:${light}"/>`, 'rotate(32)')}${el(5.2, -6.5, 4.9, 4.6, skin)}</g>`, 'translate(88 156) rotate(-7) scale(1.46)');
     const arms = {
       supervising: s('M86 138 Q72 146 78 154', skin, 7) + clip(70, 156, -10, lines) + hand(80, 156) + s('M114 138 Q130 144 138 134', skin, 7) + hand(139, 133) + s('M139 133 L146 122', skin, 5),
       pleased: s('M86 138 Q66 138 58 150', skin, 7) + clip(52, 160, -24, s('M-6 1 l4 5 l8 -11', '#2F9E63', 3.6)) + hand(60, 151) + s('M114 138 Q134 138 142 150', skin, 7) + hand(143, 151),
       suspicious: s('M86 138 Q80 150 92 151', skin, 7) + s('M114 138 Q122 148 106 150', skin, 7) + clip(100, 156, 0, s('M-3.5 -5 Q-2 -9 1.5 -8 Q5 -6 2 -2 L0 1 M0 6 v.2', '#D9432F', 3)) + hand(86, 152) + hand(114, 152),
       disappointed: s('M86 138 Q74 150 74 162', skin, 7) + clip(72, 172, -14, s('M-6 -5 H6 M-6 1 H4 M-6 7 H6', '#C9A8B8', 2.2) + s('M-8 9 L8 -8', '#D9432F', 2.6)) + hand(74, 162) + s('M114 138 Q126 150 126 162', skin, 7) + hand(126, 163),
       roasting: s('M86 138 Q66 148 72 160', skin, 7) + hand(73, 160) + s('M114 138 Q136 142 150 134', skin, 7) + hand(151, 133) + s('M152 132 L166 128', skin, 5.5),
-      sleepy: s('M88 146 Q84 160 98 162', skin, 7) + s('M112 146 Q118 160 104 162', skin, 7)
+      sleepy: s('M88 146 Q84 160 98 162', skin, 7) + s('M112 146 Q118 160 104 162', skin, 7),
+      writing: s('M86 138 Q60 142 67 158', skin, 7) + writing()
     }[m];
     const foot = (x, y, r) => g(f('M-5 -8 C-5 -2 -12 0 -12 5 Q-12 8 -8 8 H6 Q8 2 5 -8Z', skin) + s('M-7 7.5 v-3 M-3 7.5 v-3', dark, 1.4), `translate(${x} ${y}) rotate(${r})`);
     const feet = m === 'sleepy'
@@ -192,11 +202,11 @@
       : m === 'pleased' ? foot(82, 170, 26) + mirror(foot(82, 170, 26), 100)
         : m === 'roasting' ? foot(88, 172, 14) + mirror(foot(78, 168, 34), 100) : foot(89, 172, 4) + mirror(foot(89, 174, 4), 100);
     const torso = f('M84 122 C74 144 78 166 100 167 C122 166 126 144 116 122Z', skin) + f('M90 134 C84 150 88 162 100 162 C112 162 116 150 110 134Z', belly);
-    const dy = { supervising: -2, pleased: -12, suspicious: 0, disappointed: 8, roasting: -6, sleepy: 4 }[m];
-    const tilt = { suspicious: 9, disappointed: -4, sleepy: -10, roasting: -4, pleased: 4 }[m] || 0;
-    const headG = g(ears + face, `rotate(${tilt} 100 126)`);
+    const dy = { supervising: -2, pleased: -12, suspicious: 0, disappointed: 8, roasting: -6, sleepy: 4, writing: -2 }[m];
+    const tilt = { writing: -5, suspicious: 9, disappointed: -4, sleepy: -10, roasting: -4, pleased: 4 }[m] || 0;
+    const headG = g(ears + face, `rotate(${tilt} 100 126)`, m === 'writing' ? 'm-nod' : '', '100px 126px');
     return shadow(100, m === 'sleepy' ? 44 : m === 'pleased' ? 20 : 30, 189) +
-      g(wing + mirror(wing, 100) + feet + torso + headG + arms, `translate(0 ${dy})`, m === 'sleepy' ? 'm-breathe' : m === 'roasting' ? 'm-hover fast' : 'm-hover', '100px 180px') +
+      g(wing + mirror(wing, 100) + feet + torso + headG + arms, `translate(0 ${dy})`, m === 'sleepy' || m === 'writing' ? 'm-breathe' : m === 'roasting' ? 'm-hover fast' : 'm-hover', '100px 180px') +
       (m === 'sleepy' ? zzz(146, 46, light) : '') +
       (m === 'roasting' ? s('M170 108 l12 -6 M172 120 h13 M168 132 l12 7', ACC, 4) : '') +
       (m === 'pleased' ? [[24, 34, 5], [176, 28, 6], [160, 12, 3.5]].map(([x, y, r]) => f(`M${x} ${y - r * 1.7} Q${x} ${y} ${x + r * 1.7} ${y} Q${x} ${y} ${x} ${y + r * 1.7} Q${x} ${y} ${x - r * 1.7} ${y} Q${x} ${y} ${x} ${y - r * 1.7}Z`, ACC, 'class="m-twinkle"')).join('') : '');
@@ -369,11 +379,17 @@
         sleepy: ['Petals shut. Good night.', 'Closed for the night.', 'Go to bed. One of us needs water.'] } }
   };
 
+  /* Pixie's other lines. `lock` is shown on a locked phone, so it says nothing about the day (ADR 0020, docs/design/VOICE.md). */
+  const MORE = {
+    morning: 'Blank page. I brought a pen.', opening: 'Finding today’s page.', sorting: 'Writing that down.', answered: 'Noted. We’re all caught up.',
+    lock: ['Hour’s up. Spill it.', 'Hi. It’s been an hour. Hi.', 'I’ll keep buzzing. I have wings and time.', 'Clipboard’s out. Go.', 'The short version is fine.']
+  };
+
   function svg(id, mood, o = {}) {
     const m = LIST[id];
     const box = o.mini ? m.crop : '-6 -6 212 212';
     const label = o.label === false ? 'aria-hidden="true"' : `role="img" aria-label="${m.name}, ${mood}"`;
     return `<svg class="mascot ${o.mini ? 'mini' : ''} ${o.still || o.mini ? 'still' : ''}" viewBox="${box}" ${label}>${m.draw(mood, !!o.mini)}</svg>`;
   }
-  root.PixieMascots = { MOODS, LIST, svg };
+  root.PixieMascots = { MOODS, LIST, MORE, svg };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -13,6 +13,9 @@ switchable one day. Each layout is a separate screen to build, test and make acc
 - Capsule timeline and Hour board stay in the design lab as future options (after the pilot, ADR 0017).
 - Today reads one `DaySummary` value built in PixieKit (entries, totals, open hours, mood). The view only draws it, so another layout can be added without touching logic.
 
+- **Refined in pilot screens, round 1:** the totals are one line of text and the short feed is a single row, so the screen stays calm. The iOS tab
+  bar (Today, Calendar, Stats, Projects) sits below the log field; Settings is a button at the top.
+
 ## Consequences
 - This layout shows the least history and hides missed hours best, so open hours need explicit treatment:
   dashed arcs on the dial, a visible count ("2 hours open"), and a log field that names the hour it is asking about.

@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- Design lab: clickable Pilot tab with Today, Log sheet, Day log and notification reply (`docs/specs/pilot-screens-1.md`),
+  an icon dial, and Pixie writing down each log.
+- ADR 0020: a locked phone can show the question, but nothing can be answered until it's unlocked.
 - ADR 0019: Class hours switch with 3-hour catch-up alarms.
 - Spike S-A: replying with time chips inside the notification works on the iPhone; spec and findings.
 - Design lab (`design-lab/`): four mascots in six moods, six dark palettes with their own bucket colors, three Today
