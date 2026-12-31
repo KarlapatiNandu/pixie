@@ -81,10 +81,11 @@ Always pass `-derivedDataPath build/DerivedData` to xcodebuild so build output s
 
 ## Git & review
 - Branch per slice: `slice/NN-name`. Small commits, imperative messages.
-- Before a PR: `swift test`, the app build and swiftlint all pass, then the CodeRabbit CLI review is run and its findings fixed
-  (exact command recorded in `docs/STATE.md` → Tooling once the CLI is installed).
+- Before a PR: `swift test`, the app build and swiftlint all pass, then `coderabbit review --agent --base main` is run and its findings fixed.
 - PRs use `.github/pull_request_template.md`. Squash-merge after CodeRabbit + human sign-off.
-- Never commit to `main` directly once the repo is on GitHub.
+- Never commit to `main` directly. Repo: `KarlapatiNandu/pixie`; gh must be on the KarlapatiNandu account.
+- **The user makes every commit and push.** Agents stage changes (`git add -A`) and hand over one final
+  command; never run `git commit`, `--amend`, history rewrites, or `git push`.
 
 ## Do / don't
 - **Do** ask when a requirement is ambiguous; the user prefers to be asked over having things assumed.

@@ -6,6 +6,7 @@
 - **Hooks** (`.claude/settings.json`, scripts in `.claude/hooks/`):
   - `format-swift.sh` (PostToolUse on Edit/Write) runs swiftformat on the edited `.swift` file if it's installed.
   - `state-check.sh` (Stop) blocks once if app/package files are newer than `docs/STATE.md`.
+- **Commands:** `/next` resumes a session (session protocol); `/wrap` updates state docs and stages everything.
 - **Plan mode** for every slice: write the spec in `docs/specs/` first, plan against it, then build.
 - **The user tests the UI themselves** (they work in Antigravity, not Xcode). Hand over with the exact
   commands to run (`scripts/run-sim.sh` / `scripts/run-device.sh`) and a short list of what to check.

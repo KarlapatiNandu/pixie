@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-31",
-  "note": "Phase 0 files, tooling and repo are in. Next: CodeRabbit app + a test PR to close Phase 0.",
+  "note": "Phase 0 almost done: open the PR, install CodeRabbit, sign in to the CLI. Then the design lab and spikes start.",
   "active": ["p0"],
   "done": [],
   "slice": 0,
@@ -18,6 +18,10 @@
     "sim16": "done",
     "brewtools": "done",
     "xbmcp": "done",
+    "crcli": "ready",
+    "crext": "done",
+    "coderabbit": "ready",
+    "swiftext": "ready",
     "iconcomposer": "done"
   }
 }

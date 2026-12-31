@@ -7,8 +7,9 @@ Design lab → device spikes → vertical slices (ADR 0012). Tick boxes as thing
 - [x] Repo cleanup, iPhone-only / iOS 26 / Swift 6, shared scheme
 - [x] `PixieKit` package + first tests
 - [x] Agent files, STATE / ROADMAP / PRODUCT, ADRs, hooks, MCP, CodeRabbit config, CI, scripts
-- [ ] swiftformat / swiftlint / xcode-build-server installed
-- [ ] Public GitHub repo + CodeRabbit app installed
+- [x] swiftformat / swiftlint / xcode-build-server installed
+- [x] Public GitHub repo (KarlapatiNandu/pixie)
+- [ ] CodeRabbit app installed + CLI signed in
 - [ ] Test PR: CI green, CodeRabbit review posted
 
 ## Phase 1 · Design lab (`design-lab/`)
