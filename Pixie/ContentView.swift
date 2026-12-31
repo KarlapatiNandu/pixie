@@ -4,7 +4,7 @@ import SwiftUI
 /// Placeholder until slice 1. Proves the app builds and links PixieKit.
 struct ContentView: View {
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Tokens.Space.sm) {
             Text("Pixie")
                 .font(.largeTitle.weight(.semibold))
             Text("Phase 0 · PixieKit \(PixieKit.version)")
@@ -12,7 +12,7 @@ struct ContentView: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black)
+        .background(Tokens.Palette.background)
     }
 }
 

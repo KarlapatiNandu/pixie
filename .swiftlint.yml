@@ -33,7 +33,7 @@ line_length:
   ignores_comments: true
 
 identifier_name:
-  excluded: [id, x, y, i, ok]
+  excluded: [id, x, y, i, ok, xs, sm, md, lg, xl]  # xs…xl: design-token sizes
 
 force_unwrapping:
   severity: error

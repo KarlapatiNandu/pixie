@@ -76,8 +76,9 @@ projects with time + tasks, the full log, and the mascot's verdict.
 | **Score role** | productive / restorative / neutral / wasteful, which drives all scoring |
 | **Hour slot** | A tracked hour (e.g. 14:00–15:00) |
 | **Unspecified duration** | An activity logged with no time; tracked but adds no minutes |
-| **Unaccounted** | A slot with no entry at all |
-| **Away** | Slots covered by Away mode or a recurring block; not unaccounted, not judged |
+| **Unaccounted** | A slot with no entry that is not Away |
+| **Away** | Slots covered by Away mode; not unaccounted, not judged, excluded from the day score |
+| **Recurring block** | A weekly rule that pre-fills slots with an activity and bucket (e.g. College → Productive) and silences reminders; those slots are scored by their bucket's score role like any logged entry |
 | **Reminder chain** | One hour's main notification + re-sends + alarm |
 | **Spice** | Taunt intensity: gentle / sarcastic / savage |
 

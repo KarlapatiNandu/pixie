@@ -10,7 +10,7 @@ The mascot needs many moods, smooth animation, Dynamic Island sizes, and no illu
 ## Decision
 Draw the mascot as vector shapes: SVG + Web Animations in the design lab, then SwiftUI `Shape`s / `Canvas`
 with parameterized features (eyes, brows, mouth, pencil/cloud details) driven by a `MascotMood`. Prototype two
-candidates (a notepad creature with a pencil, and a cloud blob) × 6 moods, then pick one and record it here.
+candidates (a notepad creature with a pencil, and a cloud blob) × 6 moods, then pick one and record the pick in a new ADR (accepted ADRs are superseded, not rewritten).
 
 ## Consequences
 - Moods are parameters, not image sets; easy to tweak and animate.

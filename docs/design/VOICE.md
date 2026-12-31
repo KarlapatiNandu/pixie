@@ -23,7 +23,7 @@ Savage still follows principle 3. Nothing about the body, identity, mental healt
 
 ## UI copy (non-mascot)
 - Plain, calm, sentence case. Buttons are verbs: "Log", "Fix", "Pause reminders".
-- Errors say what happened and what to do: "Couldn't reach Gemini. Saved your log; will sort it later."
+- Errors say what happened and what to do: "Couldn't reach Gemini. Your log is saved; tap Retry, or Pixie sorts it when you're back online."
 - Times: "1h 20m", "14:00–15:00", 24-hour unless the system uses 12-hour.
 
 ## Glossary in copy

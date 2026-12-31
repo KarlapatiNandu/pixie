@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-31",
-  "note": "PR #1 is open, CI is green and CodeRabbit has reviewed it (15 minor findings). Fix them and merge to close Phase 0.",
-  "active": ["p0"],
-  "done": [],
+  "note": "Phase 0 done. Next: the design lab (palette wall and mascot studio) and device spikes, in parallel.",
+  "active": ["p1", "p2"],
+  "done": ["p0"],
   "slice": 0,
   "step": null,
   "slicesDone": 0,

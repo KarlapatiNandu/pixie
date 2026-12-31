@@ -30,9 +30,11 @@ echo "▸ Installing"
 xcrun devicectl device install app --device "$CORE_ID" "$APP" >/dev/null
 
 echo "▸ Launching"
-if ! xcrun devicectl device process launch --device "$CORE_ID" "$BUNDLE_ID" >/dev/null 2>&1; then
-  echo "! Installed, but launch was blocked. First run only: on the iPhone open"
-  echo "  Settings → General → VPN & Device Management → trust your Apple ID, then open Pixie."
-  exit 0
+if ! LAUNCH_OUT=$(xcrun devicectl device process launch --device "$CORE_ID" "$BUNDLE_ID" 2>&1); then
+  echo "✗ Installed, but launch failed:"
+  echo "$LAUNCH_OUT" | sed 's/^/    /'
+  echo "  If this is the first install from this Apple ID, trust it on the iPhone:"
+  echo "  Settings → General → VPN & Device Management → your Apple ID → Trust, then re-run."
+  exit 1
 fi
 echo "✓ Pixie is running on $NAME (expires in 7 days on a free account)"

@@ -12,7 +12,7 @@ Design lab → device spikes → vertical slices (ADR 0012). Tick boxes as thing
 - [x] CodeRabbit app installed (reviews triggered manually)
 - [ ] CodeRabbit CLI signed in
 - [x] Test PR: CI green, CodeRabbit review posted ([PR #1](https://github.com/KarlapatiNandu/pixie/pull/1))
-- [ ] CodeRabbit findings fixed + PR #1 merged
+- [x] CodeRabbit findings fixed + PR #1 merged
 
 ## Phase 1 · Design lab (`design-lab/`)
 - [ ] Palette wall (5–6 dark candidates + extensible bucket color ramp) → pick one

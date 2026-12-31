@@ -11,12 +11,12 @@ DERIVED="build/DerivedData"
 APP="$DERIVED/Build/Products/Debug-iphonesimulator/Pixie.app"
 
 # Resolve a name to a UDID (newest runtime wins) so duplicate names don't confuse simctl.
-if [[ ! "$SIM" =~ ^[0-9A-F-]{36}$ ]]; then
+if [[ "$SIM" =~ ^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$ ]]; then
+  UDID=$(tr '[:lower:]' '[:upper:]' <<<"$SIM")
+else
   UDID=$(xcrun simctl list devices available -j | jq -r --arg n "$SIM" \
     '[.devices | to_entries | sort_by(.key) | reverse[] | .value[] | select(.name == $n)][0].udid // empty')
   [[ -n "$UDID" ]] || { echo "✗ No available simulator named '$SIM'. See: xcrun simctl list devices"; exit 1; }
-else
-  UDID="$SIM"
 fi
 
 echo "▸ Booting $SIM ($UDID)"

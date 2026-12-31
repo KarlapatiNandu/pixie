@@ -1,7 +1,8 @@
 # Quality bar
 
 The checklist that separates "made with care" from "another AI app". Every screen is checked against it
-before it's handed over for testing, and CodeRabbit enforces the code-level rules via `.coderabbit.yaml`.
+before it's handed over for testing, and CodeRabbit checks a selected subset of the code-level rules (tokens, thin views, accessibility, taunt-bank copy)
+via the path instructions in `.coderabbit.yaml`. Everything else here is checked by hand.
 
 ## Visual system
 - [ ] Only design tokens: colors, spacing, radii, type, motion. No literal `Color(...)`, no magic numbers.

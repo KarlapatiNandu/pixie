@@ -10,7 +10,7 @@ Productive / Relaxation / Slacking were examples, not a fixed list. The analyzer
 
 ## Decision
 `Bucket { name, color, scoreRole, isSystemSeeded }` where `ScoreRole` ∈ {productive, restorative, neutral, wasteful}
-(`PixieKit/Models/ScoreRole.swift`). Seeds: Productive (productive), Relaxation (restorative),
+(`PixieKit/Sources/PixieKit/Models/ScoreRole.swift`). Seeds: Productive (productive), Relaxation (restorative),
 Essentials (neutral), Slacking (wasteful). When the analyzer creates a bucket it must assign a score role.
 **Scoring code reads only `scoreRole`, never bucket names.** Users can rename, merge or re-role buckets; history re-scores.
 *Unaccounted* and *Unspecified duration* are system states, not buckets. Categories sit under buckets with
