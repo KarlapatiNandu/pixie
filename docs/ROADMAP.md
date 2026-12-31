@@ -1,6 +1,7 @@
 # ROADMAP
 
-Design lab → device spikes → vertical slices (ADR 0012). Tick boxes as things merge.
+**Goal: a working pilot I can use every day** (scope: ADR 0017). Design lab → device spikes → vertical slices
+(ADR 0012). Tick boxes as things merge. New wishes go under "After the pilot" unless the user says the pilot needs them.
 
 ## Phase 0 · Foundation
 - [x] Workflow board (`docs/workflow/`)
@@ -15,29 +16,37 @@ Design lab → device spikes → vertical slices (ADR 0012). Tick boxes as thing
 - [x] CodeRabbit findings fixed + PR #1 merged
 
 ## Phase 1 · Design lab (`design-lab/`)
-- [ ] Palette wall (5–6 dark candidates + extensible bucket color ramp) → pick one
-- [ ] Mascot studio: notepad creature vs cloud blob × 6 moods → pick one
-- [ ] Screens: Today, Log sheet, notification reply, Dynamic Island, EOD report, Calendar, Stats, Projects, Settings
+- [x] Candidates built: 6 palettes, 4 mascots × 6 moods, 3 Today layouts, mix-and-match preview
+- [x] Pilot look picked: Pixie, Deep Water, Mascot first → ADRs 0014–0016
+- [ ] Pilot screens, in that look only: Today, Log sheet, notification reply with time chips, Dynamic Island, EOD report, Calendar, Stats, Projects, Settings
 - [ ] `docs/design/DESIGN_SYSTEM.md` + `tokens.json` → `Tokens.swift` generator
 - [ ] Sign-off on Mac + iPhone Safari
 
-## Phase 2 · Device spikes (`docs/research/`)
-- [ ] S-A Inline-reply notification + 2-min re-sends + Time Sensitive (free account)
+## Phase 2 · Device spikes (`docs/research/`), alternating with the pilot screens
+- [ ] S-A Inline reply + 2-min re-sends + Time Sensitive, and time chips beside the reply keyboard (free account)
 - [ ] S-B AlarmKit escalation + cancel on log
 - [ ] S-C Scheduled Live Activity start at 06:00 / 14:00
 - [ ] S-D App Groups on a free account
 - [ ] S-E Foundation Models accuracy on ~60 labeled logs (target ≥ 85% correct bucket)
 
-## Phase 3 · Vertical slices
-- [ ] 01 Data model + manual log sheet + Today timeline
-- [ ] 02 Reminder engine (notifications, re-sends, alarm, Away mode, Recurring blocks)
-- [ ] 03 Analyzer (Foundation Models + rule engine + dynamic buckets + correction memory + Gemini fallback)
-- [ ] 04 EOD report + taunt bank + mascot moods
-- [ ] 05 Projects (auto-suggest, history, time per project)
-- [ ] 06 Calendar grid + day/week/month/year stats + history
-- [ ] 07 Dynamic Island Live Activity + animated mascot + widget
-- [ ] 08 Polish: share cards, project mind map, app icon, light theme
-- [ ] 09 Supabase sync / backup
+## Phase 3 · Pilot (vertical slices)
+- [ ] 01 Data model + log sheet with time chips + Today (Mascot first) + export logs to a file
+- [ ] 02 Reminders: reply from the notification, re-sends, alarm, missed hours one by one, no skip option, Away mode → **daily use starts**
+- [ ] 03 Analyzer: Foundation Models + rule engine + dynamic buckets + correction memory (Gemini only if S-E < 85%)
+- [ ] 04 End-of-day report + taunt bank + Pixie in all moods + app icon
+- [ ] 05 Projects: auto-suggest, history, time per project
+- [ ] 06 Calendar grid + day / week / month / year stats + history
+- [ ] 07 Dynamic Island Live Activity with Pixie's moods
+- [ ] **Pilot test: 7 days in a row of real use.** Then choose what's next from what annoyed me
+
+## After the pilot (ideas, not commitments, no order)
+- Theme picker: the other five palettes (ADR 0014)
+- Mascot picker: Ledger, Audit, Barb (ADR 0015)
+- Today layout picker: Hour board, Capsule timeline (ADR 0016)
+- Recurring blocks that pre-fill fixed hours (ADR 0009). The user wants class hours asked, so not in the pilot
+- Home Screen widget (needs S-D)
+- Share cards, project mind map, light theme
+- Supabase sync / backup
 
 ## Later / needs a paid account
 - Screen-time integration (Family Controls)

@@ -139,7 +139,7 @@ footer{margin:56px 0 40px;color:var(--dim);font-size:14px;border-top:1px solid v
  </div>
 
  <section class="sec" id="slices">
-  <h2>Nine slices, one loop each</h2>
+  <h2>Seven pilot slices, one loop each</h2>
   <p class="sub">Every slice runs the full ring, spec to saved state, before the next one starts. Core logging first, nice-to-haves last.</p>
   <div class="carts" id="carts"></div>
  </section>
@@ -308,7 +308,7 @@ const RING=['spec','plan','tests','build','sim','you','rev','merge','save'];
 const ORDER=['p0','p1','p2',...RING,'ship'];
 const INFO={
  p0:{name:'Foundation',tag:'Phase 0',what:'Clean up the repo, write the agent files (AGENTS.md, STATE.md, decision records), and wire up tooling, CI and CodeRabbit.',you:'Install a few tools and sign in to GitHub and CodeRabbit. Everything you need is in the inventory below.',out:'<code>AGENTS.md</code> <code>docs/STATE.md</code> <code>docs/decisions/</code> <code>.coderabbit.yaml</code> CI'},
- p1:{name:'Design lab',tag:'Phase 1 · runs alongside the spikes',what:'Every screen as a clickable HTML prototype in a true-size iPhone 16 Pro frame. Five or six calm dark palettes side by side, and two mascot candidates in six moods.',you:'Review it on the Mac and in Safari on your iPhone. Pick a palette and a mascot.',out:'<code>design-lab/</code> <code>docs/design/tokens.json</code>'},
+ p1:{name:'Design lab',tag:'Phase 1 · runs alongside the spikes',what:'Every screen as a clickable HTML prototype in a true-size iPhone 16 Pro frame. The pilot look is picked: Pixie, Deep Water, Mascot first. The other candidates wait until after the pilot.',you:'Review it on the Mac and in Safari on your iPhone. Say what feels off before it becomes Swift.',out:'<code>design-lab/</code> <code>docs/design/tokens.json</code>'},
  p2:{name:'Device spikes',tag:'Phase 2 · runs alongside the design lab',what:'Tiny throwaway Swift experiments on your iPhone, one yes/no question each: inline-reply notifications, AlarmKit, scheduled Live Activities, App Groups, and how well the on-device model sorts logs.',you:'Install test builds on your phone and tell me what fired.',out:'<code>docs/research/</code> plus a decision record each'},
  spec:{name:'Spec',what:'User stories and acceptance criteria for the slice, short enough to read in two minutes.',you:'Approve it, or push back.',out:'<code>docs/specs/NN-slice.md</code>'},
  plan:{name:'Plan',what:'Plan mode turns the spec into an implementation plan: files, types, risks and the order of work.',you:'Approve the plan.',out:'A saved plan'},
@@ -319,21 +319,19 @@ const INFO={
  rev:{name:'CodeRabbit',what:'The CodeRabbit CLI reviews locally first, then CodeRabbit reviews the pull request on GitHub. Comments get fixed, not dismissed.',you:'Skim the walkthrough if you are curious.',out:'A reviewed pull request'},
  merge:{name:'Merge',what:'Squash-merge the slice branch into main once CI is green.',you:'Nothing.',out:'One clean commit on <code>main</code>'},
  save:{name:'Save state',what:'STATE.md, the decision records, the changelog and this board are updated, so the next session starts exactly where this one stopped.',you:'Nothing. Next slice.',out:'<code>docs/STATE.md</code> <code>progress.json</code>'},
- ship:{name:'Ship',tag:'Finish line',what:'All nine slices are merged. Pixie lives on your phone and nags you every hour. On the free account, re-install it every 7 days.',you:'Use it daily and note what feels tedious.',out:'Pixie on your iPhone'}
+ ship:{name:'Ship',tag:'Finish line',what:'All seven pilot slices are merged and Pixie works end to end for your day. The pilot passes after 7 days in a row of real use. On the free account, re-install it every 7 days.',you:'Use it daily and note what feels tedious. That decides what comes next.',out:'Pixie on your iPhone'}
 };
 RING.forEach((id,i)=>INFO[id].tag=`Slice loop · step ${i+1} of 9`);
 const SLICES=[
- ['Log & timeline','Data model, the log sheet and the Today timeline.'],
- ['Reminders','Hourly nudge, 2-minute nags, alarm escalation, Away mode, recurring blocks.'],
- ['Analyzer','On-device parsing, rule engine, dynamic buckets, corrections, Gemini fallback.'],
- ['End of day','The EOD report, the taunt bank and the mascot’s moods.'],
+ ['Log & Today','Data model, log sheet with time chips, the Mascot first screen, export to a file.'],
+ ['Reminders','Reply from the notification, 2-minute nags, one alarm, missed hours one by one, no skipping. Daily use starts.'],
+ ['Analyzer','On-device parsing, rule engine, dynamic buckets, corrections.'],
+ ['End of day','The EOD report, the taunt bank, Pixie’s moods and the app icon.'],
  ['Projects','Auto-suggest, history and time spent per project.'],
  ['Calendar & stats','Contribution grid, day to year stats, history browser.'],
- ['Dynamic Island','Live Activity, animated mascot, home-screen widget.'],
- ['Polish','Share cards, project mind map, app icon, light theme.'],
- ['Sync','Supabase backup and Mac and iPhone sync.']
+ ['Dynamic Island','Live Activity with Pixie’s moods.']
 ];
-const GATES=[['have','Already on your Mac'],['p0','Phase 0 · Foundation'],['p1','Phase 1 · Design lab'],['p2','Phase 2 · Device spikes'],['s3','Slice 3 · Analyzer'],['s8','Slice 8 · Polish'],['s9','Slice 9 · Sync']];
+const GATES=[['have','Already on your Mac'],['p0','Phase 0 · Foundation'],['p1','Phase 1 · Design lab'],['p2','Phase 2 · Device spikes'],['s3','Slice 3 · Analyzer'],['s4','Slice 4 · End of day'],['s8','After the pilot']];
 const INV=[
  {id:'xcode',g:'have',k:'box',n:'Xcode 26.6',m:'Download'},
  {id:'brew',g:'have',k:'box',n:'Homebrew',m:'Download'},
@@ -353,9 +351,9 @@ const INV=[
  {id:'sfsym',g:'p1',k:'box',n:'SF Symbols app',m:'Download · recommended',how:'developer.apple.com/sf-symbols, for browsing icons together.'},
  {id:'iphone',g:'p2',k:'phone',n:'iPhone settings',m:'Setup',how:'Apple Intelligence & Siri: on, model downloaded. Privacy & Security → Developer Mode: on.'},
  {id:'macai',g:'p2',k:'phone',n:'Apple Intelligence on the Mac',m:'Setup',how:'System Settings → Apple Intelligence & Siri: on. Needed for the analyzer test harness.'},
- {id:'aistudio',g:'s3',k:'key',n:'Google AI Studio key',m:'Account · free tier',how:'aistudio.google.com → Get API key. You paste it into Pixie’s Settings; it never touches the repo.'},
- {id:'iconcomposer',g:'s8',k:'box',n:'Icon Composer',m:'Ships with Xcode 26',how:'For the app icon.'},
- {id:'supabase',g:'s9',k:'key',n:'Supabase project',m:'Account · free tier',how:'supabase.com → New project "pixie", only when sync starts.'}
+ {id:'aistudio',g:'s3',k:'key',n:'Google AI Studio key',m:'Only if needed · free tier',how:'Only if on-device accuracy misses 85%. aistudio.google.com → Get API key. You paste it into Pixie’s Settings; it never touches the repo.'},
+ {id:'iconcomposer',g:'s4',k:'box',n:'Icon Composer',m:'Ships with Xcode 26',how:'For the app icon.'},
+ {id:'supabase',g:'s8',k:'key',n:'Supabase project',m:'Account · free tier',how:'supabase.com → New project "pixie", only when sync starts.'}
 ];
 const DEF={updated:'2026-12-31',note:'Workflow board is up. Next: agent files, repo cleanup and tooling.',active:['p0'],done:[],slice:0,step:null,slicesDone:0,inventory:{xcode:'done',brew:'done',node:'done',gh:'done',sweetpad:'done',liveserver:'done',apple:'done',iconcomposer:'done'}};
 
@@ -392,7 +390,7 @@ function stateOf(id){
  if(g.active.includes(id))return 'active';
  const inLoop=g.slice>0||g.slicesDone>0;
  if(['p0','p1','p2'].includes(id))return inLoop?'done':'todo';
- if(g.slicesDone>=9)return 'done';
+ if(g.slicesDone>=7)return 'done';
  if(id==='ship')return 'todo';
  if(g.slice>0){const i=RING.indexOf(id),c=RING.indexOf(g.step);return i<c?'done':i===c?'active':'todo'}
  return 'todo';
@@ -409,7 +407,7 @@ function build(){
  const inLoop=prog.slice>0||prog.slicesDone>0;
  if(inLoop&&st('p1')==='done')lit.push(polyD(L.tJ1));
  if(inLoop&&st('p2')==='done')lit.push(polyD(L.tJ2));
- if(prog.slicesDone>=9){lit.push('M '+pol(L,L.a0).join(' ')+arcD(L,L.a0,L.a0+360),polyD(L.tOut))}
+ if(prog.slicesDone>=7){lit.push('M '+pol(L,L.a0).join(' ')+arcD(L,L.a0,L.a0+360),polyD(L.tOut))}
  else if(prog.slice>0){const i=RING.indexOf(prog.step);if(i>0)lit.push('M '+pol(L,L.a0).join(' ')+arcD(L,L.a0,L.a0+40*i))}
  const node=(id,[x,y],[dx,dy,an])=>{const s=st(id);return `<g class="node s-${s}" data-id="${id}" tabindex="0" role="button" aria-label="${INFO[id].name}, ${STXT[s]}">`+
   (s==='active'?`<rect class="pulse" x="${x-37}" y="${y-37}" width="74" height="74" rx="14"/>`:'')+
@@ -433,9 +431,9 @@ function build(){
  ${node('p0',L.pos.p0,L.lab.p0)}${node('p1',L.pos.p1,L.lab.p1)}${node('p2',L.pos.p2,L.lab.p2)}${ringNodes}${node('ship',L.pos.ship,L.lab.ship)}
  <g id="selb"></g>
  <g id="pk"><rect class="t3" width="4" height="4"/><rect class="t2" width="6" height="6"/><rect class="t1" width="8" height="8"/><rect class="pkt" width="10" height="10"/></g>`;
- const n=prog.slicesDone>=9?9:prog.slice;
- $('cnt').textContent=`Slice ${n} of 9`;
- $('cnts').textContent=prog.slicesDone>=9?'All shipped':prog.slice>0?SLICES[prog.slice-1][0]:'Starts after phases 0 to 2';
+ const n=prog.slicesDone>=7?7:prog.slice;
+ $('cnt').textContent=`Slice ${n} of 7`;
+ $('cnts').textContent=prog.slicesDone>=7?'All shipped':prog.slice>0?SLICES[prog.slice-1][0]:'Starts after phases 0 to 2';
  placeSel();place(posOf(sel));
 }
 function placeSel(){const g=$('selb');if(!g)return;const [x,y]=posOf(sel);g.setAttribute('transform',`translate(${x} ${y})`);g.innerHTML='<path d="M-42 -28 v-14 h14 M28 -42 h14 v14 M42 28 v14 h-14 M-28 42 h-14 v-14"/>'}
@@ -499,6 +497,7 @@ function renderSlices(){
 function unlocked(g){
  if(g==='have'||g==='p0')return true;
  if(g==='p1'||g==='p2')return prog.active.includes(g)||prog.done.includes(g)||prog.done.includes('p0')||prog.slice>0||prog.slicesDone>0;
+ if(g==='s8')return prog.slicesDone>=7;
  const n=+g.slice(1);return prog.slice>=n||prog.slicesDone>=n;
 }
 function invState(it){return prog.inventory[it.id]==='done'?'done':unlocked(it.g)?'ready':'locked'}
@@ -518,15 +517,15 @@ function renderInv(){
 /* ---------- boot ---------- */
 function norm(j){
  const arr=a=>Array.isArray(a)?a.filter(x=>INFO[x]):[];
- const slice=Math.max(0,Math.min(9,parseInt(j.slice)||0));
+ const slice=Math.max(0,Math.min(7,parseInt(j.slice)||0));
  return {updated:String(j.updated||''),note:String(j.note||''),active:arr(j.active),done:arr(j.done),slice,
-  step:slice>0?(RING.includes(j.step)?j.step:'spec'):null,slicesDone:Math.max(0,Math.min(9,parseInt(j.slicesDone)||0)),
+  step:slice>0?(RING.includes(j.step)?j.step:'spec'):null,slicesDone:Math.max(0,Math.min(7,parseInt(j.slicesDone)||0)),
   inventory:j.inventory&&typeof j.inventory==='object'?j.inventory:{}};
 }
 function layout(){const m=$('bw').clientWidth<600?'tall':'wide';if(m!==mode){mode=m;L=LAY[m];build()}}
 function init(j,ok){
  prog=norm(j);live=ok;
- const act=prog.slicesDone>=9?'ship':prog.slice>0?prog.step:(prog.active[0]||'p0');
+ const act=prog.slicesDone>=7?'ship':prog.slice>0?prog.step:(prog.active[0]||'p0');
  sel=act;
  $('nowa').textContent=`${INFO[act].tag.split(' · ')[0]} · ${INFO[act].name}`;
  $('nown').textContent=prog.note;

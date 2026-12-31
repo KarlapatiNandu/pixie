@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixie design lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<div class="bar">
+  <h1>Pixie design lab</h1>
+  <div class="tabs" role="tablist" aria-label="Views"></div>
+  <div class="end">
+    <button class="btn" id="color" aria-label="Next color palette"></button>
+    <button class="btn" id="motion" aria-pressed="false">Pause motion</button>
+  </div>
+</div>
+<main id="main" role="tabpanel"></main>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="palettes.js"></script>
+<script src="mascots.js"></script>
+<script src="layouts.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { MOODS, LIST: MAS, svg } = PixieMascots, { P: PAL, vars } = PixiePalettes, { LIST: LAY, render, line, day, clock } = PixieLayouts;
+  const TABS = { preview: 'Preview', mascots: 'Mascots', palettes: 'Palettes', wall: 'Wall' }, SPICE = ['Gentle', 'Sarcastic', 'Savage'];
+  const allowed = { tab: Object.keys(TABS), mascot: Object.keys(MAS), palette: Object.keys(PAL), layout: Object.keys(LAY), mood: MOODS, spice: ['0', '1', '2'] };
+  const st = { tab: 'preview', mascot: 'pixie', palette: 'water', layout: 'mascot', mood: 'supervising', spice: '1' };
+  const $ = q => document.querySelector(q);
+  const read = () => new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (allowed[k]?.includes(v)) st[k] = v; });
+  const opt = (k, v, inner, cls = 'opt') => `<button class="${cls}" data-k="${k}" data-v="${v}" aria-pressed="${st[k] === v}">${inner}</button>`;
+  const swatch = id => `<span class="sw" aria-hidden="true"><i style="background:${PAL[id].bg}"></i><i style="background:${PAL[id].s2}"></i><i style="background:${PAL[id].accent}"></i>${PAL[id].ramp.slice(0, 4).map(c => `<i style="background:${c}"></i>`).join('')}</span>`;
+  const o = x => Object.assign({}, st, { spice: +st.spice }, x);
+
+  const system = () => { const n = MAS[st.mascot].name, t = line(o()), now = day(st.mood).now, slot = `${clock(now - 60)}–${clock(now)}`; return `<div class="sys">
+      <p>Dynamic Island, compact</p><div class="di">${svg(st.mascot, st.mood, { mini: true })}<span>${clock(now)}</span></div>
+      <p>Minimal, when another app is also live</p><div class="di min"><i></i><i>${svg(st.mascot, st.mood, { mini: true, label: false })}</i></div>
+      <p>Expanded, on long press</p><div class="di exp">${svg(st.mascot, st.mood, { still: true, label: false })}<div><b>${t}</b><small>${slot} is waiting</small></div><div class="acts"><span>Log</span><span>Still on it</span></div></div>
+      <p>Hourly notification</p><div class="note"><span class="ap">${svg(st.mascot, st.mood, { mini: true, label: false })}</span><div><b>${n}</b>${t} What did you do, ${slot}?</div></div></div>`; };
+
+  const views = {
+    preview: () => `<div class="lab"><div class="stage"><div class="fit">${render(o())}</div></div><div class="ctl">
+      <section><h2>Mascot</h2><div class="opts">${Object.keys(MAS).map(k => opt('mascot', k, `<span class="pic">${svg(k, st.mood, { still: true, label: false })}</span><b>${MAS[k].name}</b><small>${MAS[k].kind}</small>`)).join('')}</div></section>
+      <section><h2>Color palette</h2><div class="opts">${Object.keys(PAL).map(k => opt('palette', k, swatch(k) + `<b>${PAL[k].name}</b>`)).join('')}</div></section>
+      <section><h2>Today layout</h2><div class="opts">${Object.keys(LAY).map(k => opt('layout', k, `<b>${LAY[k].name}</b><small>${LAY[k].best} ${LAY[k].cost}</small>`)).join('')}</div></section>
+      <section><h2>Mood, which also moves the clock to that part of the day</h2><div class="pills">${MOODS.map(m => opt('mood', m, m[0].toUpperCase() + m.slice(1), '')).join('')}</div></section>
+      <section><h2>Spice</h2><div class="pills">${SPICE.map((s, i) => opt('spice', String(i), s, '')).join('')}</div></section>
+      <section><button class="btn pri" id="copy">Copy my pick</button></section>
+      <section><h2>Outside the app</h2>${system()}</section></div></div>`,
+
+    mascots: () => `<div class="lineup">${Object.keys(MAS).map(k => `<div>${svg(k, 'supervising')}<b>${MAS[k].name}</b><small>${MAS[k].role}</small></div>`).join('')}</div>` +
+      Object.entries(MAS).map(([k, m]) => `<section class="who"><header><div><h2>${m.name}<span>${m.kind}</span></h2><p>${m.pitch}</p><p>Watch out: ${m.risk}</p></div>
+        <button class="btn ${st.mascot === k ? 'pri' : ''}" data-k="mascot" data-v="${k}" aria-pressed="${st.mascot === k}">${st.mascot === k ? 'In preview' : `Use ${m.name}`}</button></header>
+        <div class="moods">${MOODS.map(d => `<figure>${svg(k, d)}<figcaption><b>${d}</b><q>${m.lines[d][+st.spice]}</q></figcaption></figure>`).join('')}</div>
+        <div class="small"><div>Dynamic Island, 28 pt ${MOODS.map(d => `<span class="dot28">${svg(k, d, { mini: true })}</span>`).join('')}</div>
+        <div>Silhouette ${MOODS.map(d => `<span class="sil">${svg(k, d, { still: true, label: false })}</span>`).join('')}</div></div></section>`).join(''),
+
+    palettes: () => `<div class="pals">${Object.entries(PAL).map(([k, p]) => `<button class="pal" style="${vars(k)}" data-k="palette" data-v="${k}" aria-pressed="${st.palette === k}"><h3>${p.name}</h3><p>${p.feel}</p>
+        <span class="surf"><span style="background:var(--bg)">Page<em>${p.bg}</em></span><span style="background:var(--s1)">Card<em>${p.s1}</em></span><span style="background:var(--s2)">Raised<em>${p.s2}</em></span></span>
+        <span class="slots">${p.ramp.map((c, i) => `<i style="background:${c}">${i + 1}</i>`).join('')}</span><span class="cta"><span>Log this hour</span><em>${p.accent}</em></span></button>`).join('')}</div>
+        <p class="hint" style="margin-top:24px">Slots 1–4 belong to the seeded buckets. Slots 5–12 go to new buckets in the order the analyzer creates them.</p>`,
+
+    wall: () => `<div class="wall">${Object.entries(LAY).map(([l, d]) => `<section><h2>${d.name}</h2><div class="wrow">${Object.keys(PAL).map(p => `<button data-pick="${l},${p}" aria-pressed="${st.layout === l && st.palette === p}" aria-label="${d.name} in ${PAL[p].name}">${render(o({ layout: l, palette: p, still: true }))}</button>`).join('')}</div></section>`).join('')}</div>`
+  };
+
+  function fit() {
+    const w = document.documentElement.clientWidth, z = w <= 980 ? Math.min(1, (w - 32) / 426) : Math.max(.6, Math.min(1, (innerHeight - 116) / 898));
+    document.documentElement.style.setProperty('--z', z.toFixed(3));
+  }
+  function draw(focus) {
+    document.body.style.cssText = vars(st.palette);
+    $('.tabs').innerHTML = Object.entries(TABS).map(([k, l]) => `<button role="tab" data-k="tab" data-v="${k}" aria-selected="${st.tab === k}">${l}</button>`).join('');
+    $('#color').innerHTML = `<span class="dots" aria-hidden="true">${[PAL[st.palette].accent, ...PAL[st.palette].ramp.slice(1, 3)].map(c => `<i style="background:${c}"></i>`).join('')}</span>${PAL[st.palette].name}`;
+    $('#main').innerHTML = views[st.tab]();
+    history.replaceState(null, '', '#' + new URLSearchParams(st));
+    if (focus) document.querySelector(`[data-k="${focus.k}"][data-v="${focus.v}"]`)?.focus({ preventScroll: true });
+  }
+  let timer;
+  const toast = t => { const e = $('.toast'); e.textContent = t; e.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => e.classList.remove('on'), 2600); };
+  async function copy() {
+    const text = `Pixie pick: ${MAS[st.mascot].name} + ${PAL[st.palette].name} + ${LAY[st.layout].name}, ${SPICE[+st.spice]} spice`;
+    try { await navigator.clipboard.writeText(text); toast('Copied. Paste it in the chat.'); }
+    catch { toast(text); }   // clipboard is blocked on plain http, e.g. iPhone over Wi-Fi
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'copy') return void copy();
+    if (b.id === 'color') { const k = allowed.palette; st.palette = k[(k.indexOf(st.palette) + 1) % k.length]; return draw(); }
+    if (b.id === 'motion') { const on = document.documentElement.classList.toggle('paused'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Play motion' : 'Pause motion'; return; }
+    if (b.dataset.pick) { [st.layout, st.palette] = b.dataset.pick.split(','); st.tab = 'preview'; draw(); return scrollTo(0, 0); }
+    if (b.dataset.k) { const { k, v } = b.dataset; st[k] = v; draw({ k, v }); if (k === 'tab') scrollTo(0, 0); }
+  });
+  addEventListener('resize', fit); addEventListener('hashchange', () => { read(); draw(); });
+  read(); fit(); draw();
+})();
+</script>
+</body>
+</html>

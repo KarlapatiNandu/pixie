@@ -1,7 +1,7 @@
 # 0002. Dynamic buckets with a fixed score role
 
 - **Impact:** 🔴 Foundational
-- **Status:** Accepted
+- **Status:** Accepted (`color` field replaced by `colorSlot`, see 0014)
 - **Date:** 2026-12-31
 
 ## Context

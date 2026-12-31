@@ -1,7 +1,7 @@
 # 0011. Mascot drawn as code (vector), two candidates first
 
 - **Impact:** 🟠 Significant
-- **Status:** Accepted (candidate pick pending, Phase 1)
+- **Status:** Accepted ("pick one" superseded by 0015)
 - **Date:** 2026-12-31
 
 ## Context

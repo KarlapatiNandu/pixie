@@ -1,7 +1,7 @@
 # 0003. Reminder chain (notification → re-sends → alarm) and Dynamic Island via Live Activities
 
 - **Impact:** 🔴 Foundational
-- **Status:** Accepted (pending spikes S-A, S-B, S-C)
+- **Status:** Accepted (pending spikes S-A, S-B, S-C; replies and missed hours detailed in 0018, which removes "Away 1h")
 - **Date:** 2026-12-31
 
 ## Context

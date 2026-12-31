@@ -16,14 +16,19 @@ supersede it with a new ADR and update both statuses.
 | [0006](0006-pixiekit-package.md) | Core logic in PixieKit | Accepted |
 | [0012](0012-development-workflow.md) | Design lab → spikes → vertical slices | Accepted |
 | [0013](0013-platform-baseline.md) | iPhone only, iOS 26.0, Swift 6 | Accepted |
+| [0017](0017-pilot-scope.md) | **Pilot scope: a working daily tool first** | Accepted |
 
 ## 🟠 Significant
 | # | Decision | Status |
 |---|---|---|
 | [0007](0007-public-repo-coderabbit.md) | Public repo, CodeRabbit, GitHub Actions | Accepted |
 | [0008](0008-curated-taunt-bank.md) | Curated taunt bank with spice levels | Accepted |
-| [0009](0009-away-mode-recurring-blocks.md) | Away mode and recurring blocks | Accepted |
-| [0011](0011-vector-mascot.md) | Vector mascot, two candidates first | Accepted (pick pending) |
+| [0009](0009-away-mode-recurring-blocks.md) | Away mode and recurring blocks | Accepted (recurring blocks after the pilot, see 0018) |
+| [0011](0011-vector-mascot.md) | Vector mascot, two candidates first | Accepted ("pick one" superseded by 0015) |
+| [0014](0014-user-selectable-themes.md) | Buckets store a color slot; six selectable themes after the pilot | Accepted |
+| [0015](0015-user-selectable-mascots.md) | Pixie in the pilot; four selectable mascots after it | Accepted |
+| [0016](0016-mascot-first-today.md) | Today uses the Mascot first layout | Accepted |
+| [0018](0018-replies-and-missed-hours.md) | Time chips in the reply; missed hours one by one; no skipping | Accepted (pending S-A) |
 
 ## 🟢 Minor
 | # | Decision | Status |

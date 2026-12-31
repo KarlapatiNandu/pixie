@@ -1,7 +1,7 @@
 # 0001. Analyzer: on-device Foundation Models + rule engine, Gemini fallback
 
 - **Impact:** 🔴 Foundational
-- **Status:** Accepted
+- **Status:** Accepted (Gemini step only if S-E misses 85%, see 0017)
 - **Date:** 2026-12-31
 
 ## Context

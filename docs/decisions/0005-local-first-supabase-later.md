@@ -1,7 +1,7 @@
 # 0005. Local-first SwiftData; Supabase as optional sync later
 
 - **Impact:** 🔴 Foundational
-- **Status:** Accepted
+- **Status:** Accepted (sync moves after the pilot, see 0017)
 - **Date:** 2026-12-31
 
 ## Context

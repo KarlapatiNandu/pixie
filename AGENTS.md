@@ -7,6 +7,12 @@ Pixie is a personal hourly activity logger for iPhone (iOS 26+). Every hour it a
 an on-device analyzer sorts the answer into buckets, and a sarcastic mascot reacts. Product spec:
 `docs/PRODUCT.md`. Original notes: `docs/pixie_initial.md`.
 
+## Pilot first (ADR 0017)
+The goal is a complete app that works end to end for the user's own day. The pilot is slices 01–07 in **one** look:
+Pixie, Deep Water, Mascot first. Theme, mascot and layout pickers and other extras are future wishes. When the user
+mentions an idea, put it under "After the pilot" in `docs/ROADMAP.md`; don't build it or widen a slice unless they say
+the pilot needs it. If it's unclear whether something is pilot work, ask.
+
 ## Session protocol (do this every time)
 1. **Start:** read `docs/STATE.md` → `docs/ROADMAP.md` → the current spec in `docs/specs/`.
 2. **Work** inside the current slice only. Anything out of scope goes in STATE.md under "Parked".
@@ -14,6 +20,17 @@ an on-device analyzer sorts the answer into buckets, and a sarcastic mascot reac
    `docs/workflow/progress.json`. A Stop hook blocks once if code changed and STATE.md didn't.
 4. A decision that is hard to reverse, or changes architecture, data, or a dependency, gets an
    ADR in `docs/decisions/` (copy `TEMPLATE.md`, next number, add it to the index).
+
+## Tell the user (they shouldn't have to ask)
+- **Phone:** they're new to iOS. Say when the iPhone has to be connected and why, just before it's needed, then walk them
+  through `docs/PHONE_SETUP.md` step by step. When it can be unplugged, say so.
+- **New chat:** end every handover with one line: **"Start a new chat now"** or **"Stay in this chat"**, and why. Suggest a
+  new one after a finished spike, screen round or slice, or when the topic changes. First update STATE.md, stage, and give
+  the commit command; then they run it and type `/next` in the new chat. Don't suggest it halfway through a task.
+- **Phase:** say plainly whether the phase is complete, and what's left if it isn't.
+
+## Never offer a skip (ADR 0018)
+Pixie exists so that hours don't go unanswered. No screen or notification offers Skip, "Later" or anything that works like one.
 
 ## Layout
 | Path | What |

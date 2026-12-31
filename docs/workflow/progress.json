@@ -1,8 +1,13 @@
 {
   "updated": "2026-12-31",
-  "note": "Phase 0 done. Next: the design lab (palette wall and mascot studio) and device spikes, in parallel.",
-  "active": ["p1", "p2"],
-  "done": ["p0"],
+  "note": "Building the pilot first: slices 01–07 with Pixie, Deep Water and Mascot first. Next: phone test S-A and the first pilot screens.",
+  "active": [
+    "p1",
+    "p2"
+  ],
+  "done": [
+    "p0"
+  ],
   "slice": 0,
   "step": null,
   "slicesDone": 0,

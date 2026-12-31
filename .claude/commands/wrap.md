@@ -9,3 +9,4 @@ Wrap up this session:
 4. If `progress.json` changed meaningfully, republish the private "Pixie dev cycle" artifact (slug in STATE.md).
 5. Run `swift test --package-path PixieKit`, `swiftlint` and `swiftformat . --lint`, and report the results honestly.
 6. `git add -A`, then give me one final command to commit and push (I make all commits myself).
+7. Say whether the phase is complete, what's left, and whether to start a new chat now or stay in this one.

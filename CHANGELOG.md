@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- Design lab (`design-lab/`): four mascots in six moods, six dark palettes with their own bucket colors, three Today
+  layouts, a mix-and-match preview and `check.mjs` (contrast, color distinctness, completeness).
+- Phase 1 spec and design reference research.
+- ADRs 0014–0018: pilot scope and look (Pixie, Deep Water, Mascot first), color slots, time chips in replies, missed hours.
+- `docs/PHONE_SETUP.md`: getting a build onto the iPhone, step by step.
 - Phase 0 foundation: `PixieKit` local package (with `ScoreRole` + tests), shared `Pixie` scheme,
   agent files (`AGENTS.md`, `CLAUDE.md`), state/roadmap/product docs, ADRs 0001–0013,
   Claude Code hooks, XcodeBuildMCP config, CodeRabbit config, CI, run scripts.
