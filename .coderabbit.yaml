@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: "Direct and specific. Flag real problems first; skip praise and nitpicks swiftformat already fixes."
+early_access: false
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  sequence_diagrams: true
+  review_status: true
+  collapse_walkthrough: false
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches: ["main"]
+  path_filters:
+    - "!build/**"
+    - "!**/.build/**"
+    - "!**/*.xcuserstate"
+    - "!docs/design/references/**"
+  path_instructions:
+    - path: "**/*.swift"
+      instructions: |
+        Swift 6 strict concurrency. Flag force-unwraps outside tests, `print` (use os.Logger; user text must be `.private`),
+        missing Sendable on types crossing actors, and any hard-coded secret or API key.
+    - path: "Pixie/**/*View*.swift"
+      instructions: |
+        Views must stay thin: no scoring, parsing, scheduling or persistence logic; that belongs in PixieKit.
+        Only design tokens (no literal colors, font sizes, paddings or animation durations).
+        Check Dynamic Type, accessibility labels, 44pt tap targets, and empty/loading/error states.
+        Mascot copy must come from the taunt bank, not inline strings.
+    - path: "PixieKit/Sources/**"
+      instructions: |
+        Pure, testable logic. Every behaviour change needs a Swift Testing test in PixieKit/Tests.
+        Scoring must read `ScoreRole`, never bucket names (ADR 0002). Dates stored in UTC; hour slots via Calendar.
+    - path: "PixieKit/Sources/PixieKit/Analyzer/**"
+      instructions: |
+        Keep prompts compact (on-device model has ~4k tokens). Always have a deterministic fallback when the model
+        is unavailable or low-confidence. Never log raw user text publicly. Gemini calls only when the user enabled it.
+    - path: "PixieKit/Sources/PixieKit/Scheduling/**"
+      instructions: |
+        Never exceed 64 pending notifications. Logging must cancel that hour's chain. Respect Away mode and recurring blocks.
+    - path: "docs/decisions/**"
+      instructions: "ADRs need Impact and Status headers. Accepted ADRs are superseded, not rewritten."
+    - path: ".github/workflows/**"
+      instructions: "No secrets inline; pin actions to a major version."
+  tools:
+    swiftlint:
+      enabled: true
+    markdownlint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+chat:
+  auto_reply: true
+knowledge_base:
+  learnings:
+    scope: auto

@@ -1,0 +1,18 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow slices until 1.0.
+
+## [Unreleased]
+
+### Added
+- Phase 0 foundation: `PixieKit` local package (with `ScoreRole` + tests), shared `Pixie` scheme,
+  agent files (`AGENTS.md`, `CLAUDE.md`), state/roadmap/product docs, ADRs 0001–0013,
+  Claude Code hooks, XcodeBuildMCP config, CodeRabbit config, CI, run scripts.
+- Animated workflow board at `docs/workflow/index.html`, driven by `progress.json`.
+
+### Changed
+- App target is now iPhone-only, iOS 26.0, Swift 6, portrait, dark-first.
+- Original notes moved to `docs/pixie_initial.md`; design references to `docs/design/references/`.
+
+### Removed
+- Xcode template `Item.swift` and the template SwiftData container.

@@ -1,15 +1,7 @@
-//
-//  PixieUITestsLaunchTests.swift
-//  PixieUITests
-//
-//  Created by Nandu K on 31/12/26.
-//
-
 import XCTest
 
 final class PixieUITestsLaunchTests: XCTestCase {
-
-    override class var runsForEachTargetApplicationUIConfiguration: Bool {
+    override static var runsForEachTargetApplicationUIConfiguration: Bool {
         true
     }
 
@@ -18,7 +10,7 @@ final class PixieUITestsLaunchTests: XCTestCase {
     }
 
     @MainActor
-    func testLaunch() throws {
+    func testLaunch() {
         let app = XCUIApplication()
         app.launch()
 

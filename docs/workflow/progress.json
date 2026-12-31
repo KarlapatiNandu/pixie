@@ -1,0 +1,23 @@
+{
+  "updated": "2026-12-31",
+  "note": "Phase 0 files, tooling and repo are in. Next: CodeRabbit app + a test PR to close Phase 0.",
+  "active": ["p0"],
+  "done": [],
+  "slice": 0,
+  "step": null,
+  "slicesDone": 0,
+  "inventory": {
+    "xcode": "done",
+    "brew": "done",
+    "node": "done",
+    "gh": "done",
+    "sweetpad": "done",
+    "liveserver": "done",
+    "apple": "done",
+    "github": "done",
+    "sim16": "done",
+    "brewtools": "done",
+    "xbmcp": "done",
+    "iconcomposer": "done"
+  }
+}
