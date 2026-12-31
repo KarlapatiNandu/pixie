@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-31",
+  "note": "Phase 0 done. Next: the design lab (palette wall and mascot studio) and device spikes, in parallel.",
+  "active": ["p1", "p2"],
+  "done": ["p0"],
+  "slice": 0,
+  "step": null,
+  "slicesDone": 0,
+  "inventory": {
+    "xcode": "done",
+    "brew": "done",
+    "node": "done",
+    "gh": "done",
+    "sweetpad": "done",
+    "liveserver": "done",
+    "apple": "done",
+    "github": "done",
+    "coderabbit": "done",
+    "sim16": "done",
+    "brewtools": "done",
+    "xbmcp": "done",
+    "crcli": "ready",
+    "crext": "done",
+    "swiftext": "ready",
+    "iconcomposer": "done"
+  }
+}

@@ -1,0 +1,47 @@
+included:
+  - Pixie
+  - PixieKit/Sources
+  - PixieKit/Tests
+  - PixieTests
+  - PixieUITests
+excluded:
+  - build
+  - PixieKit/.build
+
+disabled_rules:
+  - trailing_comma      # swiftformat owns formatting
+  - opening_brace
+  - todo                # TODOs are allowed during a slice; STATE.md tracks them
+
+opt_in_rules:
+  - force_unwrapping
+  - empty_count
+  - first_where
+  - contains_over_first_not_nil
+  - explicit_init
+  - fatal_error_message
+  - implicitly_unwrapped_optional
+  - private_swiftui_state
+  - redundant_nil_coalescing
+  - unused_parameter
+  - vertical_whitespace_closing_braces
+
+line_length:
+  warning: 120
+  error: 160
+  ignores_urls: true
+  ignores_comments: true
+
+identifier_name:
+  excluded: [id, x, y, i, ok, xs, sm, md, lg, xl]  # xs…xl: design-token sizes
+
+force_unwrapping:
+  severity: error
+
+custom_rules:
+  no_print:
+    name: "No print"
+    regex: '^\s*(print|debugPrint|dump)\('
+    message: "Use os.Logger (mark user text .private)."
+    severity: error
+    excluded: ".*Tests.*"
