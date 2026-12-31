@@ -19,3 +19,9 @@ GitHub Actions (`.github/workflows/ci.yml`, free macOS minutes for public repos)
 
 ## Alternatives considered
 - **Private repo**: CodeRabbit Pro and macOS CI minutes would cost money.
+
+## Update 2026-12-31
+CodeRabbit put the repo on the **Essentials** plan, and repos with **fewer than 10 stars get no automatic reviews**.
+The app still runs on every PR and reads `.coderabbit.yaml`. To get a review, tick **Trigger review** in CodeRabbit's
+PR comment or comment `@coderabbitai review`. The PR template and the `/wrap` routine include this step. The decision stands;
+only the "automatic" part changes.

@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Animated workflow board at `docs/workflow/index.html`, driven by `progress.json`.
 
 ### Changed
+- PR template + ADR 0007: CodeRabbit reviews are triggered manually (Essentials plan, < 10 stars).
 - CI pinned to Xcode 26 with a resilient simulator picker.
 - App target is now iPhone-only, iOS 26.0, Swift 6, portrait, dark-first.
 - Original notes moved to `docs/pixie_initial.md`; design references to `docs/design/references/`.

@@ -16,6 +16,7 @@ scripts/run-sim.sh
 - [ ] App builds; `PixieTests` pass
 - [ ] `swiftlint` clean
 - [ ] CodeRabbit CLI run locally, findings addressed
+- [ ] CodeRabbit PR review triggered (tick "Trigger review" or comment `@coderabbitai review`) and resolved
 - [ ] Screens match `design-lab/` and `docs/design/QUALITY_BAR.md`
 - [ ] Tested on device (if it touches notifications, alarms, Live Activities or the analyzer)
 - [ ] `docs/STATE.md`, `CHANGELOG.md` and `docs/workflow/progress.json` updated; ADR added if a decision was made

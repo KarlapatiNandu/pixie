@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-31",
-  "note": "Phase 0 almost done: open the PR, install CodeRabbit, sign in to the CLI. Then the design lab and spikes start.",
+  "note": "PR #1 is open, CI is green and CodeRabbit has reviewed it (15 minor findings). Fix them and merge to close Phase 0.",
   "active": ["p0"],
   "done": [],
   "slice": 0,
@@ -15,12 +15,12 @@
     "liveserver": "done",
     "apple": "done",
     "github": "done",
+    "coderabbit": "done",
     "sim16": "done",
     "brewtools": "done",
     "xbmcp": "done",
     "crcli": "ready",
     "crext": "done",
-    "coderabbit": "ready",
     "swiftext": "ready",
     "iconcomposer": "done"
   }

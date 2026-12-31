@@ -9,8 +9,10 @@ Design lab → device spikes → vertical slices (ADR 0012). Tick boxes as thing
 - [x] Agent files, STATE / ROADMAP / PRODUCT, ADRs, hooks, MCP, CodeRabbit config, CI, scripts
 - [x] swiftformat / swiftlint / xcode-build-server installed
 - [x] Public GitHub repo (KarlapatiNandu/pixie)
-- [ ] CodeRabbit app installed + CLI signed in
-- [ ] Test PR: CI green, CodeRabbit review posted
+- [x] CodeRabbit app installed (reviews triggered manually)
+- [ ] CodeRabbit CLI signed in
+- [x] Test PR: CI green, CodeRabbit review posted ([PR #1](https://github.com/KarlapatiNandu/pixie/pull/1))
+- [ ] CodeRabbit findings fixed + PR #1 merged
 
 ## Phase 1 · Design lab (`design-lab/`)
 - [ ] Palette wall (5–6 dark candidates + extensible bucket color ramp) → pick one
