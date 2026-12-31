@@ -6,16 +6,22 @@
 **Updated:** 2026-12-31
 **Goal:** a working pilot for the user's own day, slices 01–07 in one look (ADR 0017). Extras come after
 **Phase:** 1 · Design lab part 1 done. Next: pilot screens and Phase 2 phone spikes, **alternating**
-**Slice:** none yet · **Spec:** `docs/specs/phase-1-design-lab.md`
-**Branch:** `phase-1/design-lab` (staged, the user commits)
+**Slice:** none yet · **Spec:** `docs/specs/phase-1-design-lab.md`; pilot screens round 1 needs its own
+**Branch:** `phase-1/design-lab`, part 1 committed and pushed as `106bf09`
 **Repo:** github.com/KarlapatiNandu/pixie (public) · gh must be on the **KarlapatiNandu** account
 
 ## Last done
+- **Class hours decided (ADR 0019):** a switch in Settings, off by default (the user is on holiday now), needed in the pilot. On: Mon–Fri
+  9:00–16:00 keeps its reminders but only has catch-up alarms at 12:10 and 15:10, if an hour in the last three is still open. 9:00 is only
+  the start of class; the day still starts at 06:00.
+- **Spike S-A passed on the iPhone:** replies with time chips, also with the app swiped away; re-sends within 0.1 s, and they stop after a reply.
+  Limits: no Time Sensitive on a free account (a Focus silences reminders unless Pixie is allowed in it), and a truly locked phone asks for the
+  passcode first. Details and what slice 02 must do: `docs/research/spike-a-reply.md`. Code: branch `spike/a-reply`, never merged.
 - **Pilot look:** Pixie, Deep Water, Mascot first. Pickers and the other themes, mascots and layouts are after the pilot.
 - **Decided with the user:** projects, calendar/stats and Dynamic Island are in the pilot; time chips inside the notification reply;
   missed hours asked one by one; one alarm, then quiet until the next hour; no duration = unspecified; export button; Gemini only if
   S-E < 85%; pilot passes after 7 days of real use (ADRs 0016–0018). The user logs in full English sentences.
-- **No skip option anywhere** (ADR 0018). Class hours, Mon–Fri 9:00–16:00, are asked like any other hour; recurring blocks are after the pilot.
+- **No skip option anywhere** (ADR 0018). Class hours, Mon–Fri 9:00–16:00, are asked like any other hour; recurring blocks that pre-fill are after the pilot.
 - Agents now tell the user when to connect the phone (`docs/PHONE_SETUP.md`) and when to start a new chat (AGENTS.md).
 - PR #1 (Phase 0) is squash-merged as `205a7a3`.
 - `design-lab/` built, plain HTML/CSS/JS, no dependencies. Tabs: Preview (mix and match), Mascots, Palettes, Wall. State lives in the URL hash.
@@ -26,9 +32,8 @@
 - References sorted per app in `docs/design/references/` (git-ignored); findings in `docs/research/design-references.md`.
 
 ## Next up
-1. **User:** commit and push part 1, then start a new chat with `/next`.
-2. **Spike S-A** (spec, then a throwaway app; when it's ready to install, walk the user through `docs/PHONE_SETUP.md`): inline reply, 2-min re-sends, and time chips beside the reply keyboard via a notification
-   content extension on the free account. Also passes the chosen time to the app without App Groups. Fallback is in ADR 0018.
+1. **User, 1 minute:** the locked-phone retest with Show Previews → Always (Open questions). Then **pilot screens, round 1** (item 3) is the next step.
+2. **User, whenever:** look at `design-lab/index.html` on the Mac and in iPhone Safari.
 3. **Pilot screens, round 1** (spec, then design lab): Today with open hours, Log sheet, notification reply with chips.
 4. Keep alternating: S-B alarm, S-E analyzer accuracy, S-C / S-D Live Activity and App Groups, with the EOD report, Projects, Calendar, Stats, Settings and Dynamic Island screens.
 5. `DESIGN_SYSTEM.md`, `tokens.json` → `Tokens.swift` generator (keep the existing names stable), then slice 01.
@@ -38,7 +43,7 @@
 - None.
 
 ## Open questions
-- May the **alarm** ring during class (Mon–Fri 9:00–16:00)? It would sound even in silent mode. Suggested: reminders only in class, no alarm. Needed before slice 02.
+- Can a truly locked phone take a reply if Spike S-A is set to Show Previews → Always? Decides what Pixie's first-run setup asks for.
 - Day-score thresholds for the calendar (slice 6, own ADR).
 
 ## Parked (out of current scope)
@@ -49,7 +54,8 @@
 - Live Activity animations last 2 s at most and don't run on Always-On, so the Dynamic Island mascot is still poses with short transitions, never a loop.
 - CodeRabbit (Essentials plan) skips auto-review on repos with < 10 stars, and allows **1 review per hour**. Trigger each PR manually: tick "Trigger review" in its comment or comment `@coderabbitai review`.
 - `coderabbit config validate --agent` fails with `schema_invalid` ("unknown keyword x-existing-only"). That's a CLI/schema-loading issue, not our YAML; recheck after a CLI update.
-- `scripts/run-device.sh` is untested. The iPhone 16 Pro is already paired with Developer Mode on (iOS 26.2.1, read from `devicectl` on 2026-12-31), so Part 1 of `docs/PHONE_SETUP.md` should only need a quick check.
+- `scripts/run-device.sh` is untested, and treats a paired phone as connected; the S-A script waits for a reachable one, so copy that over in slice 01.
+  The iPhone 16 Pro (iOS 26.2.1) is paired, trusted and has Developer Mode on. If it can't be found, the cable or the lock is the usual cause.
 
 ## Tooling
 | Tool | Status | Note |

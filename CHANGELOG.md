@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- ADR 0019: Class hours switch with 3-hour catch-up alarms.
+- Spike S-A: replying with time chips inside the notification works on the iPhone; spec and findings.
 - Design lab (`design-lab/`): four mascots in six moods, six dark palettes with their own bucket colors, three Today
   layouts, a mix-and-match preview and `check.mjs` (contrast, color distinctness, completeness).
 - Phase 1 spec and design reference research.

@@ -28,7 +28,8 @@ supersede it with a new ADR and update both statuses.
 | [0014](0014-user-selectable-themes.md) | Buckets store a color slot; six selectable themes after the pilot | Accepted |
 | [0015](0015-user-selectable-mascots.md) | Pixie in the pilot; four selectable mascots after it | Accepted |
 | [0016](0016-mascot-first-today.md) | Today uses the Mascot first layout | Accepted |
-| [0018](0018-replies-and-missed-hours.md) | Time chips in the reply; missed hours one by one; no skipping | Accepted (pending S-A) |
+| [0018](0018-replies-and-missed-hours.md) | Time chips in the reply; missed hours one by one; no skipping | Accepted (confirmed by S-A) |
+| [0019](0019-class-hours-switch.md) | Class hours switch: one alarm every 3 hours instead of hourly | Accepted (pending S-B) |
 
 ## 🟢 Minor
 | # | Decision | Status |

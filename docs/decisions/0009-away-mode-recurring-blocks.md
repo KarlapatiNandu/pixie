@@ -1,7 +1,7 @@
 # 0009. Away mode and recurring blocks for hours that can't be logged
 
 - **Impact:** 🟠 Significant
-- **Status:** Accepted (0018 moves recurring blocks after the pilot and limits Away mode to hours ahead)
+- **Status:** Accepted (0018 moves recurring blocks after the pilot and limits Away mode to hours ahead; 0019 adds a Class hours switch that pre-fills nothing)
 - **Date:** 2026-12-31
 
 ## Context

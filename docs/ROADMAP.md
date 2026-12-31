@@ -23,15 +23,15 @@
 - [ ] Sign-off on Mac + iPhone Safari
 
 ## Phase 2 · Device spikes (`docs/research/`), alternating with the pilot screens
-- [ ] S-A Inline reply + 2-min re-sends + Time Sensitive, and time chips beside the reply keyboard (free account)
-- [ ] S-B AlarmKit escalation + cancel on log
+- [x] S-A Inline reply + 2-min re-sends + time chips beside the reply keyboard: works. Time Sensitive isn't available on a free account ([findings](research/spike-a-reply.md))
+- [ ] S-B AlarmKit escalation + cancel on log, including the 3-hour catch-up alarm (ADR 0019) and ringing through a Focus
 - [ ] S-C Scheduled Live Activity start at 06:00 / 14:00
 - [ ] S-D App Groups on a free account
 - [ ] S-E Foundation Models accuracy on ~60 labeled logs (target ≥ 85% correct bucket)
 
 ## Phase 3 · Pilot (vertical slices)
 - [ ] 01 Data model + log sheet with time chips + Today (Mascot first) + export logs to a file
-- [ ] 02 Reminders: reply from the notification, re-sends, alarm, missed hours one by one, no skip option, Away mode → **daily use starts**
+- [ ] 02 Reminders: reply from the notification, re-sends, alarm, missed hours one by one, no skip option, Away mode, Class hours switch (ADR 0019) → **daily use starts**
 - [ ] 03 Analyzer: Foundation Models + rule engine + dynamic buckets + correction memory (Gemini only if S-E < 85%)
 - [ ] 04 End-of-day report + taunt bank + Pixie in all moods + app icon
 - [ ] 05 Projects: auto-suggest, history, time per project

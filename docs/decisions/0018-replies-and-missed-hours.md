@@ -1,7 +1,7 @@
 # 0018. Replying: time chips in the notification, missed hours one by one, no skipping
 
 - **Impact:** 🟠 Significant
-- **Status:** Accepted (chips pending spike S-A)
+- **Status:** Accepted (chips confirmed on the iPhone by spike S-A, no fallback needed; the time travels through a shared Keychain group; alarms during class are decided in 0019)
 - **Date:** 2026-12-31
 
 ## Context

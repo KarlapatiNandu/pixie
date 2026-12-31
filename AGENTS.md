@@ -66,7 +66,7 @@ Always pass `-derivedDataPath build/DerivedData` to xcodebuild so build output s
 
 ## Platform baseline (ADR 0013)
 - iPhone only, iOS 26.0+, Swift 6 language mode with strict concurrency. Portrait only. Dark-first.
-- **Free Apple account (ADR 0004):** no push, no CloudKit, no Family Controls. Don't add
+- **Free Apple account (ADR 0004):** no push, no CloudKit, no Family Controls, no Time Sensitive notifications. Don't add
   entitlements that need a paid account. App Groups are unverified until spike S-D.
 - Target device: iPhone 16 Pro. Simulator: `iPhone 16 Pro`.
 

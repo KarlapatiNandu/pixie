@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-31",
-  "note": "Building the pilot first: slices 01–07 with Pixie, Deep Water and Mascot first. Next: phone test S-A and the first pilot screens.",
+  "note": "Building the pilot first: slices 01–07 with Pixie, Deep Water and Mascot first. S-A passed: replying inside the notification works on the iPhone. Next: the first pilot screens.",
   "active": [
     "p1",
     "p2"

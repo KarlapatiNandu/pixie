@@ -26,6 +26,8 @@ is a **future wish, not pilot work**.
 3. If I don't answer, it **re-sends every 2 minutes**, and at about +10 min it escalates to one alarm.
    Still nothing? It goes quiet until the next hour. Missed hours are then asked one at a time, oldest first.
    **There is no skip option anywhere** (ADR 0018). Class hours are asked like any other hour.
+   With the **Class hours** switch on (Settings, off by default), Mon–Fri 9:00–16:00 keeps its reminders, but the alarm rings
+   only at 12:10 and 15:10, and only if an hour in the last three is still open (ADR 0019).
 4. I can also log at any time (app, Dynamic Island tap) when I switch tasks.
 5. The analyzer sorts each activity into a bucket and category, links projects, and re-reads the day.
 6. The mascot reacts; at 22:00 (configurable) the EOD report shows the verdict.
@@ -34,7 +36,7 @@ is a **future wish, not pilot work**.
 | Slice | Feature | Key rules |
 |---|---|---|
 | 01 | Log & Today | Mascot first layout; many activities per hour; durations optional, with time chips; logs editable; export to a file |
-| 02 | Reminders | 2-min re-sends; alarm escalation; missed hours one by one, no skip; **Away mode** (sleep or a flight: started in the app, only for hours ahead) |
+| 02 | Reminders | 2-min re-sends; alarm escalation; missed hours one by one, no skip; **Away mode** (sleep or a flight: started in the app, only for hours ahead); **Class hours** switch, off by default (ADR 0019) |
 | 03 | Analyzer | See below |
 | 04 | EOD report + mascot | Worked / relaxed / slacked / unspecified / unaccounted; full scrollable log; mascot verdict |
 | 05 | Projects | Analyzer matches project names; auto-suggests the last project at the next reminder; one-line work description; per-project history + time |
@@ -95,6 +97,8 @@ projects with time + tasks, the full log, and the mascot's verdict.
 | **Away** | Slots covered by Away mode; not unaccounted, not judged, excluded from the day score |
 | **Recurring block** (after the pilot) | A weekly rule that pre-fills slots with an activity and bucket (e.g. College → Productive) and silences reminders; those slots are scored by their bucket's score role like any logged entry |
 | **Reminder chain** | One hour's main notification + re-sends + alarm |
+| **Class hours** | A switch in Settings. On: Mon–Fri 9:00–16:00 has no hourly alarms, only catch-up alarms |
+| **Catch-up alarm** | The alarm at 12:10 or 15:10 during class hours; rings if any hour in the last three is open |
 | **Spice** | Taunt intensity: gentle / sarcastic / savage |
 
 ## Non-goals (pilot)
