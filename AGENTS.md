@@ -29,6 +29,11 @@ the pilot needs it. If it's unclear whether something is pilot work, ask.
   the commit command; then they run it and type `/next` in the new chat. Don't suggest it halfway through a task.
 - **Phase:** say plainly whether the phase is complete, and what's left if it isn't. The CodeRabbit check (Git & review) is part of completing it.
 
+## Design rounds follow a fixed process
+Before designing or redesigning a screen, read `docs/design/PROCESS.md` and follow all of it: a plan with new references from the web, directions the user picks
+from, a build that surprises them, a separate critique agent for at least three rounds, tests, sign-off. The user has asked for the critique agent in every
+design round, so start it without asking.
+
 ## Never offer a skip (ADR 0018)
 Pixie exists so that hours don't go unanswered. No screen or notification offers Skip, "Later" or anything that works like one.
 
@@ -43,7 +48,7 @@ phone is unlocked. Mark every such action as requiring authentication.
 | `PixieKit/` | Local Swift package with all logic: models, analyzer, rule engine, scheduling, taunts, sync. Platforms iOS 26 + macOS 26 |
 | `PixieTests/`, `PixieUITests/` | App-level tests |
 | `PixieWidgets/` | Widget + Live Activity extension (slice 7, not yet created) |
-| `design-lab/` | HTML/CSS/JS prototype; the visual source of truth for screens |
+| `design-lab/` | HTML/CSS/JS prototype; the visual source of truth for screens. `tools/` photographs, films and tests it |
 | `docs/` | STATE, ROADMAP, PRODUCT, ADRs, specs, design system, research, workflow board |
 | `scripts/` | `run-sim.sh`, `run-device.sh`, later token generation and analyzer eval |
 

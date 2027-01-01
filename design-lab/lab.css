@@ -206,6 +206,61 @@ button.nt{position:absolute;left:12px;right:12px;bottom:116px;width:auto;padding
 .scrim.blur{background:rgba(5,12,20,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .held{position:absolute;inset:auto 0 0}.held .card{margin:0 12px;padding:14px;border-radius:28px;background:var(--s1)}.held .nt{margin-bottom:14px}.held .field{margin:12px 12px 14px}.held .chips button{padding:0 8px}
 
+/* ── pilot: the pages around Today (docs/specs/pilot-screens-2.md) ── */
+.l-mascot .page{padding:8px 0 21px}.page>.top,.page>.foot,.page .scroll{padding-inline:20px}.page .tabbar{margin-inline:20px;flex:none}
+.page h2:focus{outline:none}.page em{font-style:normal}
+.page .scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}.page .scroll::-webkit-scrollbar{display:none}
+.page .top{display:grid;grid-template-columns:44px 1fr 44px;text-align:center}.page .tb.back{margin:0 0 0 -17px;color:var(--ink)}.page .top .tb:last-child:not(.back){justify-self:end;margin:0 -16px 0 0}
+.px{display:block;width:132px;margin:0 auto}
+.page .ask i{background:var(--accent)}.page>.foot{margin-top:0;padding-top:12px}
+
+/* report */
+.say2{display:grid;align-content:center;max-width:350px;min-height:calc(61px*var(--ts));margin:6px auto 0;text-align:center;text-wrap:balance;font-size:calc(26px*var(--ts));line-height:1.16;letter-spacing:-.022em;font-weight:680}.say2 .ln{display:block;text-wrap:balance}.say2 .ln span{display:inline-block}
+.told .ln span{animation:word .55s cubic-bezier(.3,1.6,.45,1) calc(var(--i)*55ms) both}@keyframes word{from{opacity:0;transform:translateY(20px) scale(.7) rotate(-5deg)}}
+.lanes{display:grid;grid-template-columns:92px 270px;margin:32px -20px 0;padding:0 20px 10px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}.lanes>ul,.lanes>div{position:relative}.lanes.hang{margin-top:58px}
+.sea{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.d0{stop-color:color-mix(in srgb,var(--accent) 16%,var(--s2))}.d1{stop-color:var(--s1)}.d2{stop-color:var(--bg)}
+.back{fill:color-mix(in srgb,var(--accent) 20%,var(--bg))}.edge{fill:none;stroke:var(--accent);stroke-width:1.8}.bub{fill:color-mix(in srgb,var(--accent) 38%,transparent)}
+.tip{position:absolute;z-index:3;transform:translateX(-50%);padding:7px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:calc(14px*var(--ts));white-space:nowrap;pointer-events:none}.tip b{font-weight:650}
+.flat .held{filter:brightness(1.25)}.flat .gone.held{stroke:var(--ink);stroke-width:2}
+.lanes ul{display:grid;grid-auto-rows:var(--lh)}.lanes li{display:flex;flex-direction:column;justify-content:center;line-height:1.16;font-size:calc(14px*var(--ts));color:var(--mid);transition:opacity .35s}
+.lanes li b{color:var(--ink);font-size:calc(17px*var(--ts));font-weight:650}
+.flat{display:block;overflow:visible}.flat path{stroke-linejoin:round}
+.blk{fill:var(--c);stroke:var(--c);stroke-width:4}.blk.untimed{fill:color-mix(in srgb,var(--c) 22%,var(--bg));stroke-width:2}
+.gone{fill:color-mix(in srgb,var(--ink) 5%,transparent);stroke:var(--mid);stroke-width:1.5;stroke-dasharray:4.5 3.5}.rail{stroke:var(--line);stroke-width:1}
+.hang .gone{stroke:var(--ink);stroke-width:1.6;fill:color-mix(in srgb,var(--ink) 7%,var(--bg))}.hang .qm{font-size:14px}.hang .qm.raft{font-size:16px;paint-order:stroke;stroke:color-mix(in srgb,var(--ink) 7%,var(--bg));stroke-width:7px}
+.qm{fill:var(--ink);font:650 17px system-ui;text-anchor:middle;transition:opacity .35s}
+.axis span{position:absolute;transform:translateX(-50%)}.axis{position:relative;height:16px;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;margin-top:6px;transition:opacity .35s}
+.hush .qm{transition:none}.hush .ln span,.rolling .lanes li,.rolling .qm,.rolling .axis,.rolling .rail{opacity:0;transition:none}
+.aloft .m-hover,.aloft .m-ear{animation:none}.aloft .m-shadow,.perch .m-shadow{opacity:0}.bub.spray{fill:color-mix(in srgb,var(--accent) 75%,var(--ink))}
+.wake .mascot{animation:jolt .6s cubic-bezier(.3,1.4,.5,1)}@keyframes jolt{0%{transform:scale(1.12,.74)}45%{transform:scale(.92,1.14)}}
+.curtain .left,.curtain .aside,.curtain section:not(.lanes){opacity:0}.risen .left,.risen .aside,.risen section:not(.lanes){animation:arrive .5s cubic-bezier(.2,1.1,.4,1) .28s backwards}.risen section:not(.lanes){animation-delay:.38s}@keyframes arrive{from{opacity:0;transform:translateY(34px)}}
+.left{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;margin-top:14px;font-size:calc(17px*var(--ts))}.left b{display:block;font-weight:600}.left small,.aside{color:var(--mid);font-size:calc(14px*var(--ts))}
+.left em{flex:none;min-height:44px;padding:0 20px;border-radius:22px;background:var(--accent);color:var(--on);font-weight:650;display:grid;place-items:center}.aside{margin-top:14px}
+.page section h3{font-size:calc(15px*var(--ts));font-weight:600;color:var(--mid);margin:32px 0 10px}
+.proj+.proj{margin-top:20px}.proj>p{display:flex;justify-content:space-between;gap:12px;font-size:calc(20px*var(--ts));letter-spacing:-.01em}.proj b,.proj>p em{font-weight:650}.proj>p em{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tasks li{display:flex;justify-content:space-between;gap:16px;padding-top:6px;font-size:calc(16px*var(--ts));line-height:1.35}.tasks em{flex:none;color:var(--mid);font-variant-numeric:tabular-nums}.proj .tasks{color:var(--mid)}
+.rows.flat{overflow:visible;padding:0 0 32px;margin:0 -12px}
+
+
+/* nothing logged: Pixie adrift */
+.adrift{display:flex;flex-direction:column}.adrift .say2{margin-top:22px}.drift{flex:1;position:relative;margin:0 -20px;touch-action:pan-y}.drift .px{position:absolute;left:50%;margin-left:-100px;top:50px;width:200px;transform-origin:50% 90%}.drift .sea{top:212px}
+.adrift .left{position:relative;margin:0 0 40px}
+
+/* projects */
+.pro .top{display:flex;padding-top:4px}.pro .top h2{font-size:calc(28px*var(--ts));letter-spacing:-.02em}
+.plist{padding-top:52px}.plist li{position:relative}.nm{display:inline-block;position:relative;max-width:100%}.perch{position:absolute;right:-9px;bottom:calc(100% - .37em - 9px);width:78px;pointer-events:none}.perch.tall{bottom:calc(100% - .16em - 9px)}.perch .m-hover{animation:none}.ghost{position:absolute;inset:0;pointer-events:none}.plist button{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:14px 0}
+.plist .nm{font-size:calc(22px*var(--ts));letter-spacing:-.03em}.plist .l .nm{font-size:calc(32px*var(--ts))}.plist .xl .nm{font-size:calc(46px*var(--ts));letter-spacing:-.04em}.plist b{display:block;font-weight:680;line-height:1.06;overflow-wrap:anywhere}
+.plist small{display:block;margin-top:6px;color:var(--mid);font-size:calc(15px*var(--ts))}.plist em{flex:none;color:var(--mid);font-size:calc(16px*var(--ts));font-variant-numeric:tabular-nums}
+.mid2{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.mid2 .px{width:170px}.mid2 p{margin-top:14px;max-width:290px;font-size:calc(19px*var(--ts));line-height:1.3;font-weight:600;text-wrap:balance}
+.wait,.scroll.opening{animation:wait 1.4s ease-in-out infinite}
+.one1 .nm{font-size:calc(46px*var(--ts));letter-spacing:-.04em;margin-top:30px;max-width:calc(100% - 44px)}.one1 h2{font-size:1em;line-height:1.06;font-weight:680;overflow-wrap:anywhere}.one1 .scroll{margin-top:-44px;padding-top:44px}.scroll.flying{margin-top:-44px;padding-top:44px}.one1 .scroll.flying{margin-top:-62px;padding-top:62px}.one1 .top{z-index:2;pointer-events:none}.one1 .top button{pointer-events:auto}.since{color:var(--mid);margin-top:10px;font-size:calc(17px*var(--ts))}.since b{color:var(--ink);font-weight:650}
+.strip{margin-top:44px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}.strip .tip{top:-38px}.strip rect{transform-box:fill-box;transform-origin:50% 100%}.strip svg{overflow:visible}.strip rect.hot{fill:var(--ink)}.strip .ring.hot{stroke:var(--ink)}.strip svg{display:block;width:100%}.strip rect{fill:var(--dim)}.strip rect.now{fill:var(--ink)}.strip .none1{fill:var(--line)}.strip .ring{fill:none;stroke:var(--dim);stroke-width:1.8}.strip .ring.now{stroke:var(--ink)}
+.strip p{display:flex;justify-content:space-between;margin-top:8px;color:var(--dim);font-size:calc(13px*var(--ts))}
+.diary{padding:28px 0 32px}.diary>li{display:grid;grid-template-columns:52px 1fr;padding-bottom:22px}.diary p b{display:block;font-size:calc(24px*var(--ts));line-height:1;font-weight:650;letter-spacing:-.02em}.diary p small{color:var(--dim);font-size:calc(13px*var(--ts))}.diary .tasks li:first-child{padding-top:1px}
+.hint2{margin-top:28px;max-width:30ch;font-size:calc(17px*var(--ts));line-height:1.4}
+.naming .field{margin-top:0}.drop{display:block;min-height:44px;margin:8px auto -6px;padding:0 16px;color:var(--b3);font-weight:600;font-size:calc(16px*var(--ts))}.screen .drop{color:var(--b3)}
+.ask2{padding:28px 16px 40px;text-align:center}.ask2 p{color:var(--mid);margin:6px 0 20px;font-size:calc(16px*var(--ts))}.wide{display:block;width:100%;min-height:52px;border-radius:26px;background:var(--s2);font-weight:600;margin-top:8px;font-size:calc(17px*var(--ts))}.screen .wide{text-align:center}.screen .wide.bad{color:var(--b3)}
+
 /* ── mascot motion: in-app only. The island gets still poses (Live Activity animations last 2 s at most). ── */
 @keyframes breathe{50%{transform:scale(1.012,.985)}}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
@@ -235,7 +290,7 @@ button.nt{position:absolute;left:12px;right:12px;bottom:116px;width:auto;padding
 .m-ear{animation:ear 4.3s infinite}.m-tail{animation:tail 3s ease-in-out infinite}.m-tail.fast{animation-duration:.8s}.m-tap{animation:tap 2.6s infinite}.m-jab{animation:jab .5s ease-in-out infinite}
 .m-bounce{animation:bounce .7s ease-in-out infinite}.m-push{animation:push 2.6s infinite}.m-tip{animation:tip 2.6s infinite}.m-sway{animation:sway 1.8s ease-in-out infinite}.m-bloom{animation:bloom 1.8s ease-in-out infinite}.m-spines{animation:spines .6s ease-in-out infinite}.m-sulk{animation:sulk 6s infinite}.m-z{animation:z 3s infinite}.m-twinkle{animation:twinkle 1.6s infinite}
 .still *,.paused .mascot *{animation:none!important}
-@media (prefers-reduced-motion:reduce){.mascot *,.dial,.dial *{animation:none!important}.hello .sheet,.swap .slide{animation-name:fade}.pop,.rows .lit{animation:none}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.say2 span,.risen .left,.risen .aside,.risen section,.wake .mascot,.wait,.scroll.opening{animation:none!important}.mascot *,.dial,.dial *{animation:none!important}.hello .sheet,.swap .slide{animation-name:fade}.pop,.rows .lit{animation:none}*{transition:none!important}}
 
 @media (max-width:980px){
   .lab{grid-template-columns:1fr;gap:32px}.lab .stage{position:static;justify-self:center}

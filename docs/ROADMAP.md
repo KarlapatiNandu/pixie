@@ -19,7 +19,8 @@
 - [x] Candidates built: 6 palettes, 4 mascots × 6 moods, 3 Today layouts, mix-and-match preview
 - [x] Pilot look picked: Pixie, Deep Water, Mascot first → ADRs 0014–0016
 - [x] Pilot screens, round 1: Today with open hours, Log sheet, Day log, notification reply ([spec](specs/pilot-screens-1.md))
-- [ ] Pilot screens, later rounds: Dynamic Island, EOD report, Calendar, Stats, Projects, Settings
+- [x] Pilot screens, round 2: EOD report and Projects ([spec](specs/pilot-screens-2.md))
+- [ ] Pilot screens, later rounds: Dynamic Island, Calendar, Stats, Settings, each following the [design process](design/PROCESS.md)
 - [ ] `docs/design/DESIGN_SYSTEM.md` + `tokens.json` → `Tokens.swift` generator
 - [ ] Sign-off on the Mac
 
@@ -35,7 +36,7 @@
 - [ ] 02 Reminders: reply from the notification, re-sends, alarm, missed hours one by one, no skip option, Away mode, Class hours switch (ADR 0019) → **daily use starts**
 - [ ] 03 Analyzer: Foundation Models + rule engine + dynamic buckets + correction memory (Gemini only if S-E < 85%)
 - [ ] 04 End-of-day report + taunt bank + Pixie in all moods + app icon
-- [ ] 05 Projects: auto-suggest, history, time per project
+- [ ] 05 Projects: created by hand, logs sorted in automatically, history, time per project
 - [ ] 06 Calendar grid + day / week / month / year stats + history
 - [ ] 07 Dynamic Island Live Activity with Pixie's moods
 - [ ] **Pilot test: 7 days in a row of real use.** Then choose what's next from what annoyed me
@@ -46,6 +47,9 @@
 - Today layout picker: Hour board, Capsule timeline (ADR 0016)
 - Recurring blocks that pre-fill fixed hours (ADR 0009). The user wants class hours asked, so not in the pilot
 - Home Screen widget (needs S-D)
+- Pixie remembers the previous task and asks "did you continue from there?" in a small speech bubble over its head
+- **More character for Projects.** The user signed the pages off for now but finds them too bland, "like a notepad list". A design round of its own
+- Dashed columns for unaccounted hours as a second look for the report (already in the lab)
 - Share cards, project mind map, light theme
 - Supabase sync / backup
 

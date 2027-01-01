@@ -44,3 +44,18 @@ Award list: [Apple, June 2026](https://www.apple.com/newsroom/2026/06/apple-reve
 
 **Writing animation, studied frame by frame:** Google's [animated emoji](https://googlefonts.github.io/noto-emoji-animation/) (writing hand and pencil, with keyframes) and five character clips on Giphy.
 Take: pad up at the chest, eyes on it, still body, short quick strokes, a lift back to the left, a pause; about 2 s. Pixie's version is drawn from scratch.
+
+## Round 3: End-of-day report and Projects (2027-01-01)
+Question: how do top apps close a day and show time per project without clutter? Ratings are from the US App Store on that day, Android installs from AppBrain.
+
+| App | Size | Take | Leave |
+|---|---|---|---|
+| [Oura](https://ouraring.com/blog/new-oura-app-experience/) | 341K ratings | One verdict, one sentence, details below. Its sleep chart puts stages on levels over time | The row of extra scores, photo background |
+| [Flighty](https://apps.apple.com/us/app/id1358823008) | 172K ratings | One picture plus one dry line | Paging through slides, Share as the main button |
+| [WHOOP](https://apps.apple.com/us/app/id933944389) | 106K ratings | Hero first, then four plain rows | Gauges, a legend and an info box all at once |
+| [Toggl Track](https://www.appbrain.com/app/com.toggl.giskard) | 1M+ Android installs | Time grouped by project | Bar chart, switch and donut on one screen |
+| [Things 3](https://apps.apple.com/us/app/id904237743) | 28K ratings | Rows without boxes; space does the grouping | Checkboxes |
+| [Timery](https://apps.apple.com/us/app/id1425368544) | 1.1K ratings, small but the closest match | Name left, time right, nothing else | A chart that repeats the list below it |
+
+**Conclusion:** the time trackers draw a chart and then repeat its numbers in a legend or list. Pixie's four lanes are chart, legend and totals in one.
+Apple's [advice on charts](https://developer.apple.com/design/human-interface-guidelines/charting-data): keep them simple and let people choose when they want more detail.

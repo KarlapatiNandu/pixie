@@ -39,7 +39,7 @@ is a **future wish, not pilot work**.
 | 02 | Reminders | 2-min re-sends; alarm escalation; missed hours one by one, no skip; **Away mode** (sleep or a flight: started in the app, only for hours ahead); **Class hours** switch, off by default (ADR 0019) |
 | 03 | Analyzer | See below |
 | 04 | EOD report + mascot | Worked / relaxed / slacked / unspecified / unaccounted; full scrollable log; mascot verdict |
-| 05 | Projects | Analyzer matches project names; auto-suggests the last project at the next reminder; one-line work description; per-project history + time |
+| 05 | Projects | I create projects by hand; the analyzer sorts logs into them by name and never creates one; the log sheet shows today's time on the latest project, as information only; one-line work description; per-project history + time |
 | 06 | Calendar & stats | GitHub-style grid (worked / semi / wasted); day/week/month/year per category, bucket and project; history browser |
 | 07 | Dynamic Island | Mascot "supervising" with mood; tap → log sheet with keyboard up; one-tap intents ("still on X") |
 

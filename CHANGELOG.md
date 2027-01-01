@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- A fixed process for design rounds (`docs/design/PROCESS.md`) and the tools for it in `design-lab/tools/`: contact sheets, film strips, a flow test in headless Chrome and one in iPhone Safari.
+- Design lab: clickable End-of-day report and Projects (`docs/specs/pilot-screens-2.md`). The day falls into water, Pixie delivers answered hours, and project names fly to their page.
 - End-of-phase rule: run a CodeRabbit review before a phase is called complete, if code changed (`AGENTS.md`, `/wrap`).
 - ADR 0018: the alarm goes quiet as soon as Answer is tapped.
 - Spike S-B: an alarm backs up ignored reminders, rings through a Focus and is cancelled by a reply; spec and findings.

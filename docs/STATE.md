@@ -5,12 +5,24 @@
 
 **Updated:** 2027-01-01
 **Goal:** a working pilot for the user's own day, slices 01–07 in one look (ADR 0017). Extras come after
-**Phase:** 1 and 2, **alternating**. Pilot screens round 1 and spikes S-A and S-B are done
-**Slice:** none yet · **Spec:** none open
+**Phase:** 1 and 2, **alternating**. Pilot screens rounds 1 and 2 and spikes S-A and S-B are done
+**Slice:** none yet · **Spec:** none active. Last finished: `docs/specs/pilot-screens-2.md`
 **Branch:** `phase-1/design-lab`. Spike code stays on `spike/a-reply` and `spike/b-alarm`, never merged
 **Repo:** github.com/KarlapatiNandu/pixie (public) · gh must be on the **KarlapatiNandu** account
 
 ## Last done
+- **Pilot screens round 2 signed off** by the user on 2027-01-01: the End-of-day report and Projects are clickable in the Pilot tab. New files: `design-lab/pages.js` (the finished
+  picture) and `design-lab/motion.js` (the way there, timings in table `T`). Today's ring unrolls and the day falls into water, where work floats and slacking sinks, while Pixie watches
+  and only then gives the verdict. An answered hour is grabbed, lifted and slammed in by Pixie. A project's name flies up to become its page title. What changed since the approved
+  sketches, and how to build it in SwiftUI, is in the spec.
+  Checked: `node design-lab/check.mjs` (1222), headless Chrome (93: flow, tap sizes, larger text, keyboard, Reduce Motion, 61 fps) and the flow in the simulator's iPhone Safari (23, 60 fps).
+  A separate design critic reviewed it in three rounds and signed it off; its last four small findings were fixed after that and checked, but not reviewed again.
+  Decided: unaccounted hours hover above the water (default); the dashed columns stay in the lab behind a switch. Projects is fine for now but "far too bland", so more character is in ROADMAP.
+  CodeRabbit: not run yet. It's due at the end of phase 1, because `design-lab/` JS changed.
+- **Design rounds now have a fixed process** (`docs/design/PROCESS.md`), at the user's request: new references, a plan with directions to pick from, a build that surprises, a separate critic for
+  at least three rounds, tests, sign-off. The scripts for it are in `design-lab/tools/` (stills, film, flow, Safari).
+- **Decided with the user (2027-01-01):** projects are created by hand and the analyzer only sorts logs into them; the log sheet's project line is information only;
+  the report opens from the 22:00 notification and from Today once the day is over, and from the Calendar later.
 - **Spike S-B passed on the iPhone:** the alarm works on the free account, rings in silent mode, locked, swiped away and through Do Not Disturb, and a reply cancels it
   from the background. Catch-up alarms work. Answer asks for the unlock and opens the oldest open hour. Limit: Stop always works on a locked phone, but the hour stays open.
   Details and what slice 02 must do: `docs/research/spike-b-alarm.md`. Code: branch `spike/b-alarm`, never merged.
@@ -45,9 +57,10 @@
 - References sorted per app in `docs/design/references/` (git-ignored); findings in `docs/research/design-references.md`.
 
 ## Next up
-1. **Get S-B's docs onto `phase-1/design-lab`** (`docs/`, `CHANGELOG.md`, `AGENTS.md` and `.claude/`, not `spikes/`), if that branch doesn't have them yet.
-2. **Pilot screens, round 2:** EOD report and Projects suggested; agree the set with the user and write the spec first.
-3. Keep alternating: S-E analyzer accuracy, S-C / S-D Live Activity and App Groups, with the Calendar, Stats, Settings and Dynamic Island screens.
+1. **Pick the next step with the user:** spike S-E (analyzer accuracy), spikes S-C / S-D (Live Activity, App Groups; the iPhone is needed), or the next design round
+   (Dynamic Island, Calendar, Stats, Settings). Recommended: S-C / S-D, since the Dynamic Island screens depend on what they find.
+2. Every design round follows `docs/design/PROCESS.md`.
+3. Keep alternating spikes and design rounds until both lists are done.
 4. `DESIGN_SYSTEM.md`, `tokens.json` → `Tokens.swift` generator (keep the existing names stable), then slice 01.
 5. **User, whenever:** install the Swift (swiftlang) extension; approve XcodeBuildMCP.
 
@@ -56,7 +69,9 @@
 
 ## Open questions
 - If I log at 12:20 through "Now", is 12:00–13:00 still asked about at 13:00? Decide before slice 02.
+- Slice 07 lists a one-tap "still on X" in the Dynamic Island, but the log sheet's project line does nothing when tapped. Keep it? Decide with the Dynamic Island screens.
 - Day-score thresholds for the calendar (slice 6, own ADR).
+- Does iOS hide Pixie's own Live Activity while the app is open? The lab draws the Dynamic Island on in-app screens. Check in spike S-C; if it's hidden, remove it there.
 
 ## Parked (out of current scope)
 - Screen-time features: need Family Controls, so a paid account.

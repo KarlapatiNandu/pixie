@@ -8,7 +8,7 @@
     cup: 'M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4ZM16 10h2a2 2 0 0 1 0 5h-2M8 3v2M12 3v2', code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14', play: 'M4 6h16v12H4ZM10.5 9.5v5l4-2.5Z', phone: 'M8 3h8v18H8ZM11 18h2',
     gym: 'M8 12h8M6 7v10M3 9.5v5M18 7v10M21 9.5v5', tv: 'M4 7h16v11H4ZM9 3l3 4 3-4', page: 'M6 3h9l3 3v15H6ZM9 11h6M9 15h6', ask: 'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.1',
     sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 3v2M12 19v2M3 12h2M19 12h2', grid: 'M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z', bars: 'M5 20v-7M12 20V5M19 20v-11', folder: 'M3 6h6l2 2h10v11H3Z', gear: 'M4 7h8M18 7h2M15 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM4 17h2M12 17h8M9 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z', plus: 'M12 5v14M5 12h14', send: 'M12 19V5M6 11l6-6 6 6',
-    pen: 'M4 20l1-4L16 5l3 3L8 19ZM14 7l3 3', bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4', next: 'M9 5l7 7-7 7', close: 'M6 6l12 12M18 6L6 18', retry: 'M19 12a7 7 0 1 1-2-5M19 4v4h-4',
+    pen: 'M4 20l1-4L16 5l3 3L8 19ZM14 7l3 3', bell: 'M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4', next: 'M9 5l7 7-7 7', prev: 'M15 5l-7 7 7 7', close: 'M6 6l12 12M18 6L6 18', retry: 'M19 12a7 7 0 1 1-2-5M19 4v4h-4',
     lock: 'M6 11h12v9H6ZM9 11V8a3 3 0 0 1 6 0v3', unlock: 'M6 11h12v9H6ZM9 11V7a3 3 0 0 1 5.8-1', torch: 'M8 3h8v4l-2 3v11h-4V10L8 7ZM8 6h8', camera: 'M4 8h4l2-3h4l2 3h4v11H4ZM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z', face: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 9v1.5M15 9v1.5M12 9v4h-1M9 15.5a4.5 4.5 0 0 0 6 0'
   };
   const icon = (n, z = 20) => `<svg class="i" width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
@@ -21,13 +21,20 @@
   const h = (a, b = 0) => a * 60 + b;
   const DAY = [
     { at: h(6), min: 45, t: 'Shower, breakfast', c: 'Breakfast', b: 'essentials', i: 'bowl' }, { at: h(7), min: null, t: 'Tidied the room', c: 'Chores', b: 'essentials', i: 'broom' },
-    { at: h(8), min: 100, t: 'Maths, chapter 2', c: 'Maths', b: 'productive', i: 'book' }, { at: h(9, 40), min: 20, t: 'Coffee on the balcony', c: 'Coffee', b: 'relax', i: 'cup' },
+    { at: h(8), min: 100, t: 'Maths, chapter 2', c: 'Maths', b: 'productive', i: 'book', p: 'Maths' }, { at: h(9, 40), min: 20, t: 'Coffee on the balcony', c: 'Coffee', b: 'relax', i: 'cup' },
     { at: h(10), min: 60, t: 'Timeline screen', c: 'Coding', b: 'productive', i: 'code', p: 'Pixie app' }, { at: h(11), min: 60, t: 'Fixed the timeline', c: 'Coding', b: 'productive', i: 'code', p: 'Pixie app' },
     { at: h(12), min: 45, t: 'Lunch', c: 'Lunch', b: 'essentials', i: 'bowl' }, { at: h(13), min: 60, gap: true },
     { at: h(14), min: 55, t: '“Research” on YouTube', c: 'YouTube', b: 'slack', i: 'play', unsure: true }, { at: h(15), min: 60, t: 'Quick break', c: 'Phone', b: 'slack', i: 'phone' }, { at: h(16), min: 60, t: 'Still on the break', c: 'Phone', b: 'slack', i: 'phone' },
     { at: h(17), min: 60, gap: true }, { at: h(18), min: 50, t: 'Gym, legs', c: 'Gym', b: 'fitness', i: 'gym' }, { at: h(19), min: 45, t: 'Dinner', c: 'Dinner', b: 'essentials', i: 'bowl' },
     { at: h(20), min: 80, t: 'Series with flatmates', c: 'TV', b: 'social', i: 'tv' }, { at: h(21, 20), min: 40, t: 'Read 20 pages', c: 'Reading', b: 'learning', i: 'page' }
   ];
+  /* Projects are made by hand (docs/specs/pilot-screens-2.md). past: [days ago, task, minutes or null]. Today's tasks come from the day itself; totals are always added up. */
+  const PROJECTS = [
+    { name: 'Pixie app', past: [[1, 'Day log rows', 75], [1, 'Named the buckets', null], [2, 'Picked the colors', 90], [3, 'Six moods for the mascot', 150], [5, 'Dial with icons', 105], [6, 'Tried three layouts', 120], [8, 'Read about notifications', 45], [9, 'Sketched ideas on paper', null], [12, 'Set up the project', 130], [13, 'Wrote the feature list', 60], [17, 'First plan', 70]] },
+    { name: 'Maths', past: [[1, 'Chapter 2, first half', 60], [3, 'Exercises 1 to 12', 50], [4, 'Chapter 1 again', 45], [7, 'Chapter 1', 80], [10, 'Exercises, chapter 1', 40], [15, 'Found the old notes', null]] },
+    { name: 'Portfolio site', past: [[9, 'Picked two fonts', 40], [11, 'Rough homepage', 95]] }
+  ];
+  const date = ago => new Date(2026, 9, 29 - ago);   // the sample day is Thursday 29 October
   const NOW = { supervising: h(11), pleased: h(12), suspicious: h(15), disappointed: h(18), roasting: h(17), sleepy: h(22) };
   const clock = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   const dur = m => (m < 60 ? `${m}m` : m % 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m / 60}h`);
@@ -50,7 +57,7 @@
   const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
   const line = o => M().LIST[o.mascot].lines[o.mood][o.spice];
 
-  const island = (o, d) => `<div class="island"><span class="ii">${M().svg(o.mascot, o.mood, { mini: true, label: false })}</span><span class="it">${d.open.length ? `${d.open.length}h open` : d.worked ? dur(d.worked) : ''}</span></div>`;
+  const island = (o, d) => `<div class="island"><span class="ii">${M().svg(o.mascot, o.mood, { mini: true, label: false })}</span><span class="it">${d.open.length && !d.over ? `${d.open.length}h open` : d.worked ? dur(d.worked) : ''}</span></div>`;
   const status = d => `<div class="status"><b>${clock(d.now)}</b><span><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 8h2v3H1zM5.5 6h2v5h-2zM10 3.5h2V11h-2zM14.5 1h2v10h-2z" fill="currentColor"/></svg><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c1-.3 1.5-1 1.5-2S24 4.3 23 4Z" fill="currentColor" opacity=".6"/></svg></span></div>`;
   const nav = on => `<div class="nav">${[['sun', 'Today'], ['grid', 'Calendar'], ['bars', 'Stats'], ['folder', 'Projects']].map(([i, l]) => `<span class="${l === on ? 'on' : ''}">${icon(i, 22)}<em>${l}</em></span>`).join('')}</div>`;
   const dueCard = d => d.due ? `<div class="due"><div><small>${clock(d.due)}–${clock(d.due + 60)}</small><b>What did you do?</b></div><span class="logb">Log</span></div>` : '';
@@ -131,6 +138,7 @@
   /* One row, one message: whatever matters most right now. */
   function oneRow(o, d) {
     if (d.remindersOff) return tap(o, 'reminders', 'one', `<i class="q">${icon('bell', 20)}</i><b>Reminders are off</b><small class="go">Turn on</small>`);
+    if (d.over) return tap(o, 'report', 'one', `<i class="q">${icon('page', 20)}</i><b>Today’s report</b><small></small>${icon('next', 14)}`);
     const e = d.entries.filter(x => !x.gap).at(-1);
     if (!e) return '';
     const i = `<i style="--c:${col(e)}">${icon(e.i, 18)}</i><b>${esc(e.t)}</b>`;
@@ -146,6 +154,9 @@
     return tap(o, 'ask', `ask ${n ? 'hot' : ''}`, `<span>${n > 1 ? `<small>${n} hours ${d.over ? 'unaccounted' : 'open'}</small>` : ''}<b>${q}</b></span><i>${icon('pen', 20)}</i>`);
   }
 
+  const GO = { Today: 'today', Projects: 'projects' };   // Calendar and Stats come in a later round
+  const tabbar = (o, on) => `<div class="tabbar" data-block>${TABS.map(([i, l]) => tap(o, GO[l] || 'tab', l === on ? 'on' : '', `${icon(i, 23)}<em>${l}</em>`, l === on ? 'aria-current="page"' : '')).join('')}</div>`;
+
   function mascotFirst(o, d) {
     const tot = [[d.worked, 'worked', 0], [d.rested, 'rested', 1], [d.slacked, 'slacked', 3]].filter(t => t[0]);
     const blocks = [
@@ -155,7 +166,7 @@
       tot.length && !d.state ? `<p class="totals" data-block>${tot.map(t => `<span><b style="color:var(--b${t[2]})">${dur(t[0])}</b> ${t[1]}</span>`).join('')}</p>` : '',
       d.state ? '' : oneRow(o, d) && `<div class="low" data-block>${oneRow(o, d)}</div>`,
       d.state === 'opening' ? '' : `<div class="foot" data-block>${askBar(o, d)}</div>`,
-      `<div class="tabbar" data-block>${TABS.map(([i, l]) => tap(o, l === 'Today' ? 'today' : 'tab', l === 'Today' ? 'on' : '', `${icon(i, 23)}<em>${l}</em>`, l === 'Today' ? 'aria-current="page"' : '')).join('')}</div>`
+      tabbar(o, 'Today')
     ];
     return blocks.join('');
   }
@@ -168,5 +179,5 @@
   const frame = (o, cls, inner) => `<div class="phone" style="${C().vars(o.palette)}"><div class="screen ${cls}">${inner}<span class="homebar"></span></div></div>`;
   const app = (o, d) => `${status(d)}${island(o, d)}<div class="body">${LIST[o.layout].draw(o, d)}</div>`;
   const render = o => frame(o, `l-${o.layout}`, app(o, day(o.mood)));
-  root.PixieLayouts = { LIST, BUCKETS, DAY, NOW, render, frame, app, status, day, summary, line, col, clock, dur, hours, blockAt, icon, esc };
+  root.PixieLayouts = { LIST, BUCKETS, DAY, PROJECTS, NOW, render, frame, app, status, island, tabbar, date, day, summary, line, col, clock, dur, hours, blockAt, icon, esc };
 })(typeof window !== 'undefined' ? window : globalThis);
