@@ -1,7 +1,7 @@
 # 0003. Reminder chain (notification → re-sends → alarm) and Dynamic Island via Live Activities
 
 - **Impact:** 🔴 Foundational
-- **Status:** Accepted (S-A done: replies work, but a free account can't send time-sensitive notifications, so reminders are normal ones; S-B and S-C pending; replies and missed hours detailed in 0018, which removes "Away 1h"; class-hour alarms in 0019)
+- **Status:** Accepted (S-A done: replies work, but a free account can't send time-sensitive notifications, so reminders are normal ones; S-B done: the alarm works, gets through a Focus and is cancelled by a reply; S-C pending; replies and missed hours detailed in 0018, which removes "Away 1h"; class-hour alarms in 0019)
 - **Date:** 2026-12-31
 
 ## Context

@@ -1,7 +1,7 @@
 # 0019. Class hours: a switch that turns hourly alarms into one alarm every 3 hours
 
 - **Impact:** 🟠 Significant
-- **Status:** Accepted (alarm part pending spike S-B)
+- **Status:** Accepted (confirmed on the iPhone by spike S-B)
 - **Date:** 2026-12-31
 
 ## Context

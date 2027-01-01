@@ -19,6 +19,7 @@ content extension can show buttons in the long-press view (iOS 12+), but Apple d
 
 **Ignored reminders**
 - Main notification, 5 re-sends, one alarm at about +10 min, then quiet until the next hour (as in ADR 0003). The hour stays *open*.
+- The alarm goes quiet as soon as **Answer** is tapped, not only once the hours are logged (user, 2027-01-01). Hours not answered stay open.
 
 **Missed hours**
 - Asked one at a time, oldest first. Answering one brings up the next straight away.

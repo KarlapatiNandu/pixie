@@ -22,7 +22,7 @@ Design lab screens need no setup: open the page in iPhone Safari on the same Wi-
 5. In Xcode on the Mac: **Settings → Accounts** should list your Apple Account.
 
 ## Part 2 · Every install
-1. Plug in and **unlock** the phone, and keep it unlocked until the app opens.
+1. Plug in and **unlock** the phone, turn on its **internet** (iOS checks the app online), and keep it unlocked until the app opens.
 2. In the Antigravity terminal, from the project folder, run `scripts/run-device.sh` (a spike gives its own command).
    The first run can take several minutes while Xcode prepares the phone.
 3. **First install only:** if it says the launch failed, open **Settings → General → VPN & Device Management → your Apple

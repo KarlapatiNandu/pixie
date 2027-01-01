@@ -1,6 +1,6 @@
 # Pilot screens, round 1: Today, Log sheet, Day log, notification reply
 
-- **Status:** Building (built and checked by Claude, waiting for the user's check)
+- **Status:** Done, signed off by the user on 2027-01-01
 - **Branch:** `phase-1/design-lab`
 - **Prototype:** `design-lab/index.html`, tab **Pilot**
 - **ADRs touched:** 0016 (Today), 0018 (replies), 0020 (unlock before acting)
@@ -53,7 +53,7 @@ spot, only the more important one shows.
 **All of it**
 - [x] 402 pt wide without sideways scrolling, 44-pt targets, text ≥ 4.5:1, dashed arcs ≥ 3:1, keyboard and VoiceOver labels, Reduce Motion, larger text.
 - [x] Works in iPhone Safari (simulator, iOS 26.5; the user's iPhone couldn't open the page over Wi-Fi).
-- [ ] Signed off by the user on the Mac.
+- [x] Signed off by the user.
 
 ## Out of scope
 Calendar, Stats, Projects, Settings, EOD report, Dynamic Island; the screen for fixing a bucket (slice 03); deleting a log (slice 01); tokens; Swift.

@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Added
+- End-of-phase rule: run a CodeRabbit review before a phase is called complete, if code changed (`AGENTS.md`, `/wrap`).
+- ADR 0018: the alarm goes quiet as soon as Answer is tapped.
+- Spike S-B: an alarm backs up ignored reminders, rings through a Focus and is cancelled by a reply; spec and findings.
 - Design lab: clickable Pilot tab with Today, Log sheet, Day log and notification reply (`docs/specs/pilot-screens-1.md`),
   an icon dial, and Pixie writing down each log.
 - ADR 0020: a locked phone can show the question, but nothing can be answered until it's unlocked.
