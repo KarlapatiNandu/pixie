@@ -27,7 +27,7 @@ the pilot needs it. If it's unclear whether something is pilot work, ask.
 - **New chat:** end every handover with one line: **"Start a new chat now"** or **"Stay in this chat"**, and why. Suggest a
   new one after a finished spike, screen round or slice, or when the topic changes. First update STATE.md, stage, and give
   the commit command; then they run it and type `/next` in the new chat. Don't suggest it halfway through a task.
-- **Phase:** say plainly whether the phase is complete, and what's left if it isn't.
+- **Phase:** say plainly whether the phase is complete, and what's left if it isn't. The CodeRabbit check (Git & review) is part of completing it.
 
 ## Never offer a skip (ADR 0018)
 Pixie exists so that hours don't go unanswered. No screen or notification offers Skip, "Later" or anything that works like one.
@@ -103,6 +103,10 @@ Always pass `-derivedDataPath build/DerivedData` to xcodebuild so build output s
 ## Git & review
 - Branch per slice: `slice/NN-name`. Small commits, imperative messages.
 - Before a PR: `swift test`, the app build and swiftlint all pass, then `coderabbit review --agent --base main` is run and its findings fixed.
+- **End of every phase:** decide whether a CodeRabbit review would help, and if so run it before calling the phase complete.
+  It helps when code changed since the last review (Swift, scripts, CI, `design-lab/` JS). It doesn't for docs-only changes or spike code that
+  never merges. Run `coderabbit review --agent --base main` (1 review per hour), check each finding, fix the real ones, and tell the user
+  what was found. If you skip it, say why.
 - PRs use `.github/pull_request_template.md`. Squash-merge after CodeRabbit + human sign-off.
 - Never commit to `main` directly. Repo: `KarlapatiNandu/pixie`; gh must be on the KarlapatiNandu account.
 - **The user makes every commit and push.** Agents stage changes (`git add -A`) and hand over one final

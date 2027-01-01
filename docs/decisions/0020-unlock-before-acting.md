@@ -1,7 +1,7 @@
 # 0020. A locked phone can show the question, but nothing can be answered until it's unlocked
 
 - **Impact:** 🟠 Significant
-- **Status:** Accepted
+- **Status:** Accepted (S-B: the alarm's Stop can't be locked, see Consequences)
 - **Date:** 2026-12-31
 
 ## Context
@@ -18,7 +18,7 @@ themselves included, to act on Pixie until the phone is unlocked.
 ## Consequences
 - In normal use nothing changes: looking at the phone unlocks it, and the reply opens.
 - The rest of S-A's locked-phone question (can a reply go through without the passcode?) no longer matters and won't be tested.
-- **Exception to check in S-B:** iOS draws the alarm's own Stop button, and Pixie may not be able to lock it. Stopping the sound logs nothing: the hour stays open.
+- **Exception, confirmed by S-B:** iOS draws the alarm's own Stop control, and it always works on a locked phone. Stopping the sound logs nothing: the hour stays open. Answer does ask for the unlock.
 - Slice 02 and slice 07 each need a check on a locked iPhone.
 
 ## Alternatives considered

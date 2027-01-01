@@ -1,6 +1,6 @@
 {
   "updated": "2027-01-01",
-  "note": "Building the pilot first: slices 01–07 with Pixie, Deep Water and Mascot first. Pilot screens round 1 (Today, Log sheet, Day log, notification reply) can be clicked through, with an icon dial and Pixie writing down each log. Next: your sign-off, then the alarm spike S-B.",
+  "note": "Building the pilot first: slices 01–07 with Pixie, Deep Water and Mascot first. Done: pilot screens round 1, spike S-A (replies) and spike S-B (alarm). Next: pilot screens round 2.",
   "active": [
     "p1",
     "p2"
@@ -24,7 +24,7 @@
     "sim16": "done",
     "brewtools": "done",
     "xbmcp": "done",
-    "crcli": "ready",
+    "crcli": "done",
     "crext": "done",
     "swiftext": "ready",
     "iconcomposer": "done"
