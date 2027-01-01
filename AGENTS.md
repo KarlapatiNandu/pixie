@@ -34,6 +34,11 @@ Before designing or redesigning a screen, read `docs/design/PROCESS.md` and foll
 from, a build that surprises them, a separate critique agent for at least three rounds, tests, sign-off. The user has asked for the critique agent in every
 design round, so start it without asking.
 
+## Every plan is reviewed before the user sees it
+Before presenting any plan or spec for approval, start a separate review agent without asking. Give it the plan, the docs it rests on and the user's request, and
+have it check for wrong facts, missing cases, needless complexity and conflicts with the ADRs. It only reads. Check its findings, fix the real ones, and tell the user
+in a few lines what it found, what changed and what you rejected and why. If you can't start agents, say so and do the review yourself as a separate pass.
+
 ## Never offer a skip (ADR 0018)
 Pixie exists so that hours don't go unanswered. No screen or notification offers Skip, "Later" or anything that works like one.
 

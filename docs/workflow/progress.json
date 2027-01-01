@@ -1,6 +1,6 @@
 {
   "updated": "2027-01-01",
-  "note": "Building the pilot first: slices 01–07 with Pixie, Deep Water and Mascot first. Done: pilot screens rounds 1 and 2 (answering an hour, End-of-day report, Projects), spike S-A (replies) and spike S-B (alarm). Next: the Live Activity and App Groups spikes, or the next screens.",
+  "note": "Building the pilot first: slices 01–07 with Pixie, Deep Water and Mascot first. Done: pilot screens rounds 1 and 2 (answering an hour, End-of-day report, Projects), spike S-A (replies) and spike S-B (alarm). In progress: spikes S-C and S-D (Dynamic Island and App Groups), built and passing in the simulator, not yet checked on the iPhone. Next: the Dynamic Island screens.",
   "active": [
     "p1",
     "p2"

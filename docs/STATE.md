@@ -6,11 +6,16 @@
 **Updated:** 2027-01-01
 **Goal:** a working pilot for the user's own day, slices 01–07 in one look (ADR 0017). Extras come after
 **Phase:** 1 and 2, **alternating**. Pilot screens rounds 1 and 2 and spikes S-A and S-B are done
-**Slice:** none yet · **Spec:** none active. Last finished: `docs/specs/pilot-screens-2.md`
-**Branch:** `phase-1/design-lab`. Spike code stays on `spike/a-reply` and `spike/b-alarm`, never merged
+**Slice:** none yet · **Spec:** `docs/specs/spike-s-cd-island.md` (spikes S-C + S-D in one app, approved 2027-01-01)
+**Branch:** `phase-1/design-lab`. Spike code stays on `spike/a-reply`, `spike/b-alarm` and (once committed) `spike/cd-island`, never merged
 **Repo:** github.com/KarlapatiNandu/pixie (public) · gh must be on the **KarlapatiNandu** account
 
 ## Last done
+- **Spikes S-C + S-D in progress:** the app in `spikes/cd-island/` is built and passes all 8 simulator tests. **Nothing has been checked on the iPhone yet**; that comes next.
+  Simulator findings, to confirm on the phone: a scheduled island starts by itself; a reply and the island's button work in the background, and both can schedule a new island
+  from there; at most 5 islands at once, up to a year ahead; the look turns "late" by itself; the island is hidden while the app is open; a scheduled start opens the large view first,
+  with the task in it. **iOS silently ignores updates to an island that hasn't started yet.** Replacing it with a fresh one works, also from the background.
+- **New rule (user, 2027-01-01):** every plan is checked by a separate review agent before the user sees it (AGENTS.md).
 - **Pilot screens round 2 signed off** by the user on 2027-01-01: the End-of-day report and Projects are clickable in the Pilot tab. New files: `design-lab/pages.js` (the finished
   picture) and `design-lab/motion.js` (the way there, timings in table `T`). Today's ring unrolls and the day falls into water, where work floats and slacking sinks, while Pixie watches
   and only then gives the verdict. An answered hour is grabbed, lifted and slammed in by Pixie. A project's name flies up to become its page title. What changed since the approved
@@ -57,8 +62,8 @@
 - References sorted per app in `docs/design/references/` (git-ignored); findings in `docs/research/design-references.md`.
 
 ## Next up
-1. **Pick the next step with the user:** spike S-E (analyzer accuracy), spikes S-C / S-D (Live Activity, App Groups; the iPhone is needed), or the next design round
-   (Dynamic Island, Calendar, Stats, Settings). Recommended: S-C / S-D, since the Dynamic Island screens depend on what they find.
+1. **Finish S-C + S-D:** the iPhone checks (`spikes/cd-island/run-device.sh`), then one real day from 06:00 to 22:00.
+   After that the Dynamic Island design round, since it depends on the findings.
 2. Every design round follows `docs/design/PROCESS.md`.
 3. Keep alternating spikes and design rounds until both lists are done.
 4. `DESIGN_SYSTEM.md`, `tokens.json` → `Tokens.swift` generator (keep the existing names stable), then slice 01.
@@ -68,6 +73,9 @@
 - None.
 
 ## Open questions
+- Can Pixie schedule tomorrow's island from the background? The simulator says yes. Confirm on the iPhone (S-C checks 6 and 7).
+- May the locked card show Pixie's mood and the timer as well as the open hour? ADR 0020 says only the question and its hour; ADR 0003 puts both in the island. Decide in the
+  Dynamic Island design round.
 - If I log at 12:20 through "Now", is 12:00–13:00 still asked about at 13:00? Decide before slice 02.
 - Slice 07 lists a one-tap "still on X" in the Dynamic Island, but the log sheet's project line does nothing when tapped. Keep it? Decide with the Dynamic Island screens.
 - Day-score thresholds for the calendar (slice 6, own ADR).
@@ -78,6 +86,7 @@
 - Everything under "After the pilot" in ROADMAP.md.
 
 ## Known quirks
+- **Don't delete the "duplicate" iOS 26.5 simulator runtime** (`simctl runtime list` calls it unusable): both entries use the same file. To free space, clear old `build/Spike*` folders.
 - **Link `AppIntents` explicitly** (`-needed_framework`). With only an `import`, Xcode once skipped the intent metadata without an error, and the alarm's buttons did nothing.
   Check that the built app contains `Metadata.appintents`.
 - A free-account app needs internet on the iPhone the first time it opens after an install, so iOS can verify it.
